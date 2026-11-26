@@ -7,10 +7,11 @@ metadata:
 data:
   JWT_ISSUER: "resqnet-auth"
   JWT_EXPIRY_MINUTES: "120"
-  EUREKA_URL: "http://discovery-service:8761/eureka"        # the registry; every service registers here and looks others up by name
-  RESPONDER_SERVICE_URL: "http://responder-service"          # a registry NAME (resolved by Eureka + load balancer), not a DNS host
+  EUREKA_URL: "http://discovery-service:8761/eureka"
+  RESPONDER_SERVICE_URL: "http://responder-service"
   SPRING_RABBITMQ_HOST: "rabbitmq"
   SPRING_RABBITMQ_PORT: "5672"
+  FRONTEND_ORIGIN: "https://resqnet-lite.pages.dev"
 ---
 # Copy of db/init-databases.sh (keep the two in sync). Postgres runs it once, on first start with an
 # empty data volume: it creates the four databases and four users (database-per-service).
