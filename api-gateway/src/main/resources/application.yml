@@ -7,6 +7,10 @@ spring:
   application:
     name: api-gateway
 
+app:
+  cors:
+    allowed-origin: ${APP_CORS_ALLOWED_ORIGIN:http://localhost:5173}
+
 jwt:
   secret: ${JWT_SECRET}            # same value as auth-service; at least 32 characters; no default on purpose
   issuer: ${JWT_ISSUER:resqnet-auth}
