@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { PageLoader } from './components/common/States'
+import { RouteLoader } from './components/common/RouteLoader'
 import { GuestRoute, HomeRedirect, ProtectedRoute, RoleRoute } from './components/layout/RouteGuards'
 import { AppLayout } from './layouts/AppLayout'
 import Landing from './pages/Landing'
@@ -30,30 +31,33 @@ const Security = lazy(() => import('./pages/Security'))
  */
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
+    <>
+      <RouteLoader />
+      <Routes>
+        <Route path="/" element={<Landing />} />
 
-      <Route element={<GuestRoute />}>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-      </Route>
-
-      <Route path="/app" element={<ProtectedRoute />}>
-        <Route element={<AppLayout />}>
-          <Route index element={<HomeRedirect />} />
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <AppPages />
-              </Suspense>
-            }
-          />
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Route>
-      </Route>
 
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+        <Route path="/app" element={<ProtectedRoute />}>
+          <Route element={<AppLayout />}>
+            <Route index element={<HomeRedirect />} />
+            <Route
+              path="*"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <AppPages />
+                </Suspense>
+              }
+            />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   )
 }
 
