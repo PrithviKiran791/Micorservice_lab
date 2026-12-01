@@ -1,15 +1,23 @@
 import { Menu, Server } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useServedBy } from '../../hooks/useServedBy'
+import { useScrolled } from '../../hooks/useScrolled'
 import { Logo } from '../common/Logo'
 
 /** Top strip: menu button on small screens, the signed-in user, and which pod answered the latest request. */
 export function Topbar({ onMenu }: { onMenu: () => void }) {
   const { user } = useAuth()
   const pod = useServedBy()
+  const scrolled = useScrolled()
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-white/10 bg-night/65 px-4 backdrop-blur-xl shadow-[0_4px_24px_rgba(2,6,23,0.28)] sm:px-6">
+    <header
+      className={`sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b px-4 transition-[background-color,backdrop-filter,box-shadow,border-color] duration-300 sm:px-6 ${
+        scrolled
+          ? 'border-white/10 bg-night/65 backdrop-blur-xl shadow-[0_4px_24px_rgba(2,6,23,0.28)]'
+          : 'border-transparent bg-transparent backdrop-blur-none shadow-none'
+      }`}
+    >
       <div className="flex items-center gap-3 lg:hidden">
         <button type="button" onClick={onMenu} className="rounded-md p-2 text-mute hover:bg-panel-2 hover:text-ink" aria-label="Open menu">
           <Menu className="h-5 w-5" />

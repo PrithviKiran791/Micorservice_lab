@@ -55,6 +55,20 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
+  /* Navigation bars: clear at the top of the page, frosted glass (.glass-nav) once the user scrolls. */
+  .nav-scroll {
+    transition: background 300ms ease, backdrop-filter 300ms ease, -webkit-backdrop-filter 300ms ease,
+      box-shadow 300ms ease, border-color 300ms ease;
+  }
+
+  .nav-top {
+    background: rgba(10, 16, 32, 0.18);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+
   .glass-panel {
     background: linear-gradient(155deg, rgba(10, 16, 32, 0.72), rgba(16, 26, 48, 0.58));
     backdrop-filter: blur(22px) saturate(165%);
