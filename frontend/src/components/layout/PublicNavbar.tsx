@@ -5,7 +5,6 @@ import { useAuth } from '../../contexts/AuthContext'
 import { Logo } from '../common/Logo'
 import { HoverBorderGradient } from '../ui/hover-border-gradient'
 import { homeFor } from './navigation'
-import { useScrolled } from '../../hooks/useScrolled'
 
 interface PublicNavbarProps {
   variant?: 'landing' | 'auth'
@@ -22,11 +21,10 @@ export function PublicNavbar({ variant = 'landing' }: PublicNavbarProps) {
   const { isAuthenticated, user } = useAuth()
   const { pathname } = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const scrolled = useScrolled()
 
   return (
     <header className="sticky top-3 z-30 mx-auto w-full max-w-6xl px-4 sm:px-6">
-      <div className={`nav-scroll ${scrolled || mobileOpen ? 'glass-nav' : 'nav-top'} flex h-16 items-center justify-between gap-4 rounded-2xl px-4 sm:px-5`}>
+      <div className="glass-nav flex h-16 items-center justify-between gap-4 rounded-2xl px-4 sm:px-5">
         <Link to="/" aria-label="AegisFlow home" className="shrink-0">
           <Logo />
         </Link>
