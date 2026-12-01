@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import { LoadingState } from './components/common/States'
+import { PageLoader } from './components/common/States'
 import { GuestRoute, HomeRedirect, ProtectedRoute, RoleRoute } from './components/layout/RouteGuards'
 import { AppLayout } from './layouts/AppLayout'
 import Landing from './pages/Landing'
@@ -44,7 +44,7 @@ export default function App() {
           <Route
             path="*"
             element={
-              <Suspense fallback={<LoadingState />}>
+              <Suspense fallback={<PageLoader />}>
                 <AppPages />
               </Suspense>
             }

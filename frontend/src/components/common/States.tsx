@@ -2,6 +2,22 @@ import type { ReactNode } from 'react'
 import { AlertTriangle, Inbox, Loader2, RefreshCw, ServerCrash, WifiOff, type LucideIcon } from 'lucide-react'
 import type { AppError } from '../../services/errors'
 import { Button } from './Button'
+import { Logo } from './Logo'
+import { LoaderOne } from '../ui/loader'
+
+/** Full-area loading page shown while a dashboard page's code is being downloaded. */
+export function PageLoader({ label = 'Loading AegisFlow...' }: { label?: string }) {
+  return (
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 px-4 text-center" role="status" aria-live="polite">
+      <Logo />
+      <LoaderOne />
+      <div>
+        <p className="text-sm text-mute">{label}</p>
+        <p className="mt-1 text-xs text-faint">Coordinating Response. Protecting Lives.</p>
+      </div>
+    </div>
+  )
+}
 
 /** Shown while a page loads its data for the first time. */
 export function LoadingState({ label = 'Loading...' }: { label?: string }) {
