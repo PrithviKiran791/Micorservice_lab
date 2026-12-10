@@ -43,15 +43,15 @@ $ctx = kubectl config current-context
 if ($ctx -ne 'minikube') { Fail "kubectl context is '$ctx', expected 'minikube'." }
 Write-Host "OK (context: $ctx)"
 
-# ---- 2. JDK 17 + Maven build -----------------------------------------------------------------------
+# ---- 2. JDK 25 + Maven build -----------------------------------------------------------------------
 if (-not $SkipBuild) {
-    Step 'Build jars with Maven (JDK 17)'
+    Step 'Build jars with Maven (JDK 25)'
     $jdk = @($env:JAVA_HOME,
-             (Get-ChildItem 'C:\Program Files\Eclipse Adoptium\jdk-17*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
-             (Get-ChildItem 'C:\Program Files\Java\jdk-17*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)) |
-           Where-Object { $_ -and (Test-Path "$_\bin\java.exe") -and ((& "$_\bin\java.exe" -version 2>&1 | Out-String) -match 'version "17') } |
+             (Get-ChildItem 'C:\Program Files\Eclipse Adoptium\jdk-25*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
+             (Get-ChildItem 'C:\Program Files\Java\jdk-25*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)) |
+           Where-Object { $_ -and (Test-Path "$_\bin\java.exe") -and ((& "$_\bin\java.exe" -version 2>&1 | Out-String) -match 'version "25') } |
            Select-Object -First 1
-    if (-not $jdk) { Fail 'JDK 17 not found. Install it or set JAVA_HOME to a JDK 17.' }
+    if (-not $jdk) { Fail 'JDK 25 not found. Install it or set JAVA_HOME to a JDK 25.' }
     $env:JAVA_HOME = $jdk
     $env:Path = "$jdk\bin;$env:Path"
     Write-Host "Using JDK: $jdk"

@@ -53,7 +53,7 @@ Not drawn above: **discovery-service** (Eureka registry, :8761). Every service r
 
 ## 4. Technology
 
-Java 17, Spring Boot 3.x, Spring Cloud Gateway (reactive), Spring Data JPA, PostgreSQL 16,
+Java 25 (LTS), Spring Boot 3.x, Spring Cloud Gateway (reactive), Spring Data JPA, PostgreSQL 16,
 Spring AMQP + RabbitMQ 3, Resilience4j, Spring Cloud (Netflix Eureka, LoadBalancer; BOM 2025.0.3 with Spring Boot 3.5.16), jjwt 0.12.x, Maven, Docker, Kubernetes (Minikube, docker driver with the containerd runtime).
 
 ## 5. Communication design
@@ -238,7 +238,7 @@ o Eureka\\ decision) | The lab slide requires \\Eureka and one gateway entry poi
 Dockerfile (all services):
 
 ```dockerfile
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 COPY target/*.jar app.jar
 EXPOSE 8080

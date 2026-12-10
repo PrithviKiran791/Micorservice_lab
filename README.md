@@ -102,7 +102,7 @@ Other patterns used: gateway retry of idempotent GETs, idempotent consumer (uniq
 
 ## 4. Technology
 
-Java 17 · Spring Boot 3.5 · Spring Cloud 2025.0 (Gateway, Netflix Eureka, LoadBalancer) · Spring Data JPA · PostgreSQL 16 ·
+Java 25 (LTS) · Spring Boot 3.5 · Spring Cloud 2025.0 (Gateway, Netflix Eureka, LoadBalancer) · Spring Data JPA · PostgreSQL 16 ·
 RabbitMQ 3 (Spring AMQP) · Resilience4j · jjwt 0.12 · Maven · Docker · Kubernetes (Minikube) · JUnit 5, Mockito, Testcontainers · PowerShell scripts.
 
 Web UI: React 19 · TypeScript · Vite · Tailwind CSS · React Router · Axios · Recharts · Leaflet / React Leaflet with OpenStreetMap tiles · Vitest · nginx (production image).
@@ -131,7 +131,7 @@ Inside each service the layers are `controller -> service -> repository`, plus `
 ## 6. Run it
 
 ### Prerequisites (Windows 11, PowerShell)
-JDK 17 (build with JDK 17 even if another JDK is the default), Maven, Docker Desktop, kubectl, Minikube (docker driver), Git.
+JDK 25 (LTS), Maven, Docker Desktop, kubectl, Minikube (docker driver), Git.
 
 ### A) On Minikube (the real deployment)
 
@@ -171,7 +171,7 @@ cd ..\auth-service;   mvn spring-boot:run "-Dspring-boot.run.profiles=local"
 # ... same for responder-service, incident-service, notification-service, api-gateway
 ```
 
-Always use JDK 17 for builds (`$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17..."`).
+Use JDK 25 for builds; Maven must run with a Java 25 `JAVA_HOME`.
 
 ---
 
@@ -273,7 +273,7 @@ Known limits: no refresh tokens or revocation, no HTTPS inside the cluster, no r
 ## 9. Testing
 
 ```powershell
-cd <service>; mvn test        # use JDK 17; Docker must be running (Testcontainers starts a throw-away Postgres)
+cd <service>; mvn test        # use JDK 25; Docker must be running (Testcontainers starts a throw-away Postgres)
 ```
 
 | Service | Tests | What they cover |

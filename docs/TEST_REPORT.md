@@ -1,6 +1,6 @@
 # AegisFlow - Test Report
 
-Date of the final runs: 25 Nov 2026. Environment: Windows 11, JDK 17, Docker Desktop, Minikube (docker driver, containerd), Spring Boot 3.5.16.
+Automated JUnit tests were rerun on 01 Dec 2026 with JDK 25.0.2 and Docker Desktop; all 69 tests passed. The Docker/Kubernetes deployment and end-to-end checks below were last performed on 25 Nov 2026 with JDK 17 and were not rerun as part of the Java runtime upgrade. Spring Boot 3.5.16.
 Raw logs are in [`docs/evidence/`](evidence/). "PASS" below means I ran the command and read the result.
 
 **Two separate parts:** Part A tests the application. Part B tests the scripts and documents themselves. A passing Part A does not prove that a demo script is right, and the reverse.
@@ -9,7 +9,7 @@ Raw logs are in [`docs/evidence/`](evidence/). "PASS" below means I ran the comm
 
 # Part A - Application testing
 
-## A1. Automated JUnit tests (`.\scripts\run-unit-tests.ps1`, JDK 17, Docker running)
+## A1. Automated JUnit tests (`.\scripts\run-unit-tests.ps1`, JDK 25, Docker running)
 
 | Service | Tests | Result | What they cover |
 |---|---|---|---|

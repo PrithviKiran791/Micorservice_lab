@@ -59,7 +59,7 @@ $entries = @(
     @('Database per service', 'Four users, each connects only to its own database', 'db/init-databases.sh', 'REVOKE CONNECT ON DATABASE', 'init-databases.sh', 'Database'),
     @('Database per service', 'incident-service uses only its own database', 'k8s/21-incident.yaml', 'jdbc:postgresql://postgres:5432/incident_db', 'Deployment incident-service (env)', 'Database'),
 
-    @('Docker and Kubernetes', 'Image: Java runtime plus the jar', 'auth-service/Dockerfile', 'FROM eclipse-temurin:17-jre', 'Dockerfile', 'Deployed'),
+    @('Docker and Kubernetes', 'Image: Java runtime plus the jar', 'auth-service/Dockerfile', 'FROM eclipse-temurin:25-jre', 'Dockerfile', 'Deployed'),
     @('Docker and Kubernetes', 'Wait for Postgres before starting (init container)', 'k8s/22-responder.yaml', 'name: wait-for-postgres', 'Deployment responder-service', 'Deployed'),
     @('Docker and Kubernetes', 'Readiness probe: only receive traffic when healthy', 'k8s/22-responder.yaml', 'readinessProbe:', 'Deployment responder-service', 'Deployed'),
     @('Docker and Kubernetes', 'Only the gateway is reachable from outside', 'k8s/30-gateway.yaml', 'type: NodePort', 'Service api-gateway', 'Deployed, Security'),

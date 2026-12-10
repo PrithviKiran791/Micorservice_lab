@@ -23,7 +23,7 @@ Do the blocks in order. Say the explanations **out loud**; reading silently is n
 
 ## B. Code tour in IntelliJ IDEA (60 min)
 
-How to open the project: each service is its own Maven project (there is no parent pom), so in IntelliJ use **File > Open**, choose the repository folder, then in the **Maven** tool window click **+** and add each service's `pom.xml` one by one (or simply open one service folder at a time). Set the project SDK to **JDK 17**. (I could not verify these IntelliJ clicks myself; they are the standard steps.)
+How to open the project: each service is its own Maven project (there is no parent pom), so in IntelliJ use **File > Open**, choose the repository folder, then in the **Maven** tool window click **+** and add each service's `pom.xml` one by one (or simply open one service folder at a time). Set the project SDK to **JDK 25**. (I could not verify these IntelliJ clicks myself; they are the standard steps.)
 
 For every stop: open the file, find the thing named, and say what it does and which rubric row it serves.
 

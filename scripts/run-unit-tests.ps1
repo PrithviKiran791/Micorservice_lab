@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Runs the JUnit tests of every service (mvn test, JDK 17) and prints a table: tests run, failures, errors, seconds.
+  Runs the JUnit tests of every service (mvn test, JDK 25) and prints a table: tests run, failures, errors, seconds.
   Exit code 0 = every service passed.
 
 .DESCRIPTION
@@ -14,11 +14,11 @@ $root = Split-Path -Parent $PSScriptRoot
 $services = 'auth-service', 'api-gateway', 'responder-service', 'incident-service', 'notification-service', 'discovery-service'
 
 $jdk = @($env:JAVA_HOME,
-         (Get-ChildItem 'C:\Program Files\Eclipse Adoptium\jdk-17*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
-         (Get-ChildItem 'C:\Program Files\Java\jdk-17*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)) |
-       Where-Object { $_ -and (Test-Path "$_\bin\java.exe") -and ((& "$_\bin\java.exe" -version 2>&1 | Out-String) -match 'version "17') } |
+         (Get-ChildItem 'C:\Program Files\Eclipse Adoptium\jdk-25*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
+         (Get-ChildItem 'C:\Program Files\Java\jdk-25*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)) |
+       Where-Object { $_ -and (Test-Path "$_\bin\java.exe") -and ((& "$_\bin\java.exe" -version 2>&1 | Out-String) -match 'version "25') } |
        Select-Object -First 1
-if (-not $jdk) { Write-Host 'JDK 17 not found.' -ForegroundColor Red; exit 2 }
+if (-not $jdk) { Write-Host 'JDK 25 not found.' -ForegroundColor Red; exit 2 }
 $env:JAVA_HOME = $jdk; $env:Path = "$jdk\bin;$env:Path"
 docker info *> $null
 if ($LASTEXITCODE -ne 0) { Write-Host 'Docker is not running (Testcontainers needs it).' -ForegroundColor Red; exit 2 }
@@ -35,7 +35,7 @@ foreach ($s in $services) {
     $sw.Stop()
     $clean = $out | ForEach-Object { $_ -replace '\x1b\[[0-9;]*[A-Za-z]', '' }
     $keep = $clean | Where-Object { $_ -match '^\[(INFO|ERROR|WARNING)\] (Tests run|Running|BUILD|Failures|Errors|.*FAIL)' -or $_ -match '^\[ERROR\]' }
-    [IO.File]::WriteAllLines((Join-Path $root "docs\evidence\unit-tests-$s.txt"), @("# mvn -B clean test in $s (JDK 17), $(Get-Date -Format 'dd MMM yyyy HH:mm')") + $keep, (New-Object Text.UTF8Encoding($false)))
+    [IO.File]::WriteAllLines((Join-Path $root "docs\evidence\unit-tests-$s.txt"), @("# mvn -B clean test in $s (JDK 25), $(Get-Date -Format 'dd MMM yyyy HH:mm')") + $keep, (New-Object Text.UTF8Encoding($false)))
     $sum = $clean | Where-Object { $_ -match '^\[(INFO|ERROR)\] Tests run: \d+, Failures: \d+, Errors: \d+, Skipped: \d+$' } | Select-Object -Last 1
     if ($sum -match 'Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+)') { $run = [int]$matches[1]; $f = [int]$matches[2]; $e = [int]$matches[3] } else { $run = 0; $f = 0; $e = 0 }
     if ($code -ne 0) { $failed++ }

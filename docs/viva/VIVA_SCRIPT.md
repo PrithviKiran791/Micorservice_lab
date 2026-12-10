@@ -118,7 +118,7 @@ Package base: `com.resqnet.<service>`. Layers: `controller` (HTTP only) -> `serv
 | File | Purpose |
 |---|---|
 | `discovery-service/src/main/java/com/resqnet/discovery/DiscoveryServiceApplication.java` | `@EnableEurekaServer`, the registry |
-| `*/Dockerfile` | `eclipse-temurin:17-jre` + the Maven jar |
+| `*/Dockerfile` | `eclipse-temurin:25-jre` + the Maven jar |
 | `k8s/00-namespace.yaml` ... `k8s/30-gateway.yaml` | Namespace, Secret, ConfigMap, Postgres (PVC), RabbitMQ, Eureka, five app Deployments, gateway NodePort |
 | `db/init-databases.sh` | Creates the 4 databases and 4 users, `REVOKE CONNECT ... FROM PUBLIC` |
 | `scripts/deploy-minikube.ps1` | Build jars, build images, `minikube image load`, `kubectl apply`, wait for Ready |
@@ -158,7 +158,7 @@ See [`CODE_REFERENCES.md`](CODE_REFERENCES.md): 43 references (file, **exact lin
 
 | Term | Simple meaning | Where in this project |
 |---|---|---|
-| Dockerfile | recipe to build an image | `auth-service/Dockerfile`: Java 17 runtime + the jar |
+| Dockerfile | recipe to build an image | `auth-service/Dockerfile`: Java 25 runtime + the jar |
 | Image | frozen package of the app | `resqnet/auth-service:1.0` (built with `docker build`, copied into Minikube with `minikube image load`) |
 | Container | a running image | one per pod |
 | Pod | smallest unit Kubernetes runs | `kubectl -n resqnet get pods` |

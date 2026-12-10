@@ -29,11 +29,11 @@ jobs:
       - name: Check out the code
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17 (Temurin) with Maven cache
+      - name: Set up JDK 25 (Temurin) with Maven cache
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '25'
           cache: maven
           cache-dependency-path: ${{ matrix.service }}/pom.xml
 

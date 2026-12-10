@@ -24,7 +24,7 @@ Rule ids (for example `R-DB-2`) can be cited in commits and reviews.
 
 ## 3. Coding rules
 
-- **R-CD-1** Java 17, Maven, Spring Boot 3.x. Package root `com.resqnet.<service>`.
+- **R-CD-1** Java 25 (LTS), Maven, Spring Boot 3.x. Package root `com.resqnet.<service>`.
 - **R-CD-2** Layering: `controller` (HTTP only) -> `service` (business logic) -> `repository` (data). Controllers MUST NOT contain business logic or call repositories directly.
 - **R-CD-3** Entities MUST NOT be returned from controllers. Use request/response DTOs (records are fine).
 - **R-CD-4** Input MUST be validated with Bean Validation (`@Valid`, `@NotBlank`, `@Size`, enums). Return the standard error body.
@@ -82,7 +82,7 @@ Rule ids (for example `R-DB-2`) can be cited in commits and reviews.
 - **R-K8-2** Image names: `resqnet/<service>:1.0`; `imagePullPolicy: IfNotPresent`; images are built with Docker Desktop and copied into Minikube with `minikube image load` (`minikube docker-env` does not work with the containerd runtime this cluster uses).
 - **R-K8-3** Every Deployment MUST have resource requests/limits, probes, and configuration from env/ConfigMap/Secret. No hard-coded URLs in images.
 - **R-K8-4** Only `api-gateway` is exposed (NodePort 30080 or port-forward). Postgres/RabbitMQ/services are `ClusterIP`.
-- **R-K8-5** Dockerfiles MUST be minimal: `eclipse-temurin:17-jre`, copy the built jar, run it. Build the jar with Maven before building the image.
+- **R-K8-5** Dockerfiles MUST be minimal: `eclipse-temurin:25-jre`, copy the built jar, run it. Build the jar with Maven before building the image.
 - **R-K8-6** JVM memory MUST be capped (`-XX:MaxRAMPercentage=60`, serial GC, C1 compiler, `-Xss512k`, container limit 768Mi) so the whole stack fits on a laptop.
 - **R-K8-7** The resilience demo uses `kubectl scale deploy/responder-service --replicas=0/1`; do not delete the Deployment.
 

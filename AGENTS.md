@@ -59,7 +59,7 @@ Sub-packages: `controller`, `service`, `repository`, `model`, `dto`, `config`,
 
 ## 4. Tech stack (do not change without asking)
 
-- Java 17, Maven, Spring Boot 3.x (latest stable 3.x chosen at project generation)
+- Java 25 (LTS), Maven, Spring Boot 3.x (latest stable 3.x chosen at project generation)
 - Spring Cloud release train that matches the chosen Boot version
 - Spring Cloud Gateway (reactive) for the gateway only
 - Netflix Eureka (discovery-service) + Spring Cloud LoadBalancer: the gateway routes `lb://<service-name>` and incident-service uses a `@LoadBalanced` RestClient (decision D9 in docs/Architecture.md)
@@ -80,10 +80,10 @@ docker compose down
 cd auth-service
 mvn -q clean package -DskipTests
 
-# Run one service locally with the local profile
+# Run one service locally with the local profile (JDK 25)
 mvn spring-boot:run "-Dspring-boot.run.profiles=local"
 
-# Run tests
+# Run tests (JDK 25)
 mvn test
 
 # Minikube
