@@ -22,6 +22,7 @@ const ServiceHealth = lazy(() => import('./pages/ServiceHealth'))
 const Architecture = lazy(() => import('./pages/Architecture'))
 const LabEvaluation = lazy(() => import('./pages/LabEvaluation'))
 const Security = lazy(() => import('./pages/Security'))
+const MyAssignment = lazy(() => import('./pages/MyAssignment'))
 
 /**
  * Routes:
@@ -72,6 +73,9 @@ function AppPages() {
         <Route path="architecture" element={<Architecture />} />
         <Route path="lab" element={<LabEvaluation />} />
         <Route path="security" element={<Security />} />
+      </Route>
+      <Route element={<RoleRoute role="RESPONDER" />}>
+        <Route path="assignment" element={<MyAssignment />} />
       </Route>
       <Route path="report" element={<ReportEmergency />} />
       <Route path="incidents" element={<Incidents />} />

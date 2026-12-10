@@ -8,8 +8,9 @@ export const authService = {
     return data
   },
 
-  async register(username: string, password: string): Promise<RegisteredUser> {
-    const { data } = await http.post<RegisteredUser>('/auth/register', { username, password })
+  /** accountType RESPONDER creates a responder account; anything else is a reporter (USER). ADMIN cannot be requested. */
+  async register(username: string, password: string, accountType: 'USER' | 'RESPONDER' = 'USER'): Promise<RegisteredUser> {
+    const { data } = await http.post<RegisteredUser>('/auth/register', { username, password, accountType })
     return data
   },
 

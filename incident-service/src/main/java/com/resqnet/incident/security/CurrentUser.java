@@ -16,7 +16,7 @@ public record CurrentUser(Long id, String username, String role) {
         String id = request.getHeader("X-User-Id");
         String username = request.getHeader("X-User-Name");
         String role = request.getHeader("X-User-Role");
-        if (id == null || username == null || role == null || !(role.equals("USER") || role.equals("ADMIN"))) {
+        if (id == null || username == null || role == null || !(role.equals("USER") || role.equals("ADMIN") || role.equals("RESPONDER"))) {
             throw unauthorized();
         }
         try {
@@ -30,16 +30,34 @@ public record CurrentUser(Long id, String username, String role) {
         return "ADMIN".equals(role);
     }
 
-    /** Admin-only operations (dispatch, resolve): a USER gets 403 FORBIDDEN. */
+    public boolean isResponder() {
+        return "RESPONDER".equals(role);
+    }
+
+    /** Admin-only operations (dispatch): USER and RESPONDER get 403 FORBIDDEN. */
     public void requireAdmin() {
         if (!isAdmin()) {
             throw forbidden();
         }
     }
 
-    /** Reading one incident: the reporter or an admin. */
-    public void requireOwnerOrAdmin(Long ownerId) {
-        if (!isAdmin() && !id.equals(ownerId)) {
+    /** Reading one incident: the reporter, an admin, or the RESPONDER account it is assigned to. */
+    public void requireOwnerOrAdmin(Long ownerId, Long assignedResponderUserId) {
+        if (!isAdmin() && !id.equals(ownerId) && !(isResponder() && id.equals(assignedResponderUserId))) {
+            throw forbidden();
+        }
+    }
+
+    /** Resolving: an admin, or the RESPONDER account the incident is assigned to. */
+    public void requireAdminOrAssignedResponder(Long assignedResponderUserId) {
+        if (!isAdmin() && !(isResponder() && id.equals(assignedResponderUserId))) {
+            throw forbidden();
+        }
+    }
+
+    /** Reporting an incident: citizens (USER) and admins; a RESPONDER account handles incidents instead. */
+    public void requireReporter() {
+        if (isResponder()) {
             throw forbidden();
         }
     }

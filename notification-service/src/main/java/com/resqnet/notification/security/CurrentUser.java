@@ -16,7 +16,7 @@ public record CurrentUser(Long id, String username, String role) {
         String id = request.getHeader("X-User-Id");
         String username = request.getHeader("X-User-Name");
         String role = request.getHeader("X-User-Role");
-        if (id == null || username == null || role == null || !(role.equals("USER") || role.equals("ADMIN"))) {
+        if (id == null || username == null || role == null || !(role.equals("USER") || role.equals("ADMIN") || role.equals("RESPONDER"))) {
             throw unauthorized();
         }
         try {

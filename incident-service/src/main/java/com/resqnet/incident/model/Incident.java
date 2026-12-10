@@ -66,6 +66,10 @@ public class Incident {
     @Column(name = "assigned_responder_type", length = 15)
     private String assignedResponderType;
 
+    /** RESPONDER account behind the assigned unit (null for seeded units): that account may see and resolve it. */
+    @Column(name = "assigned_responder_user_id")
+    private Long assignedResponderUserId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -104,6 +108,11 @@ public class Incident {
         this.updatedAt = Instant.now();
     }
 
+    public void markAssigned(Long responderId, String responderName, String responderType, Long responderUserId) {
+        markAssigned(responderId, responderName, responderType);
+        this.assignedResponderUserId = responderUserId;
+    }
+
     public void markAssigned(Long responderId, String responderName, String responderType) {
         this.status = IncidentStatus.ASSIGNED;
         this.assignedResponderId = responderId;
@@ -134,6 +143,7 @@ public class Incident {
     public Long getAssignedResponderId() { return assignedResponderId; }
     public String getAssignedResponderName() { return assignedResponderName; }
     public String getAssignedResponderType() { return assignedResponderType; }
+    public Long getAssignedResponderUserId() { return assignedResponderUserId; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public Instant getResolvedAt() { return resolvedAt; }

@@ -72,9 +72,11 @@ The gateway also sets `X-Gateway-Prefix: /api` on routed requests so a service's
 
 Request
 ```json
-{ "username": "asha", "password": "Pass@1234" }
+{ "username": "asha", "password": "Pass@1234", "accountType": "USER" }
 ```
 Rules: username 3-50 chars `[A-Za-z0-9_.-]`; password 8-72 chars.
+`accountType` is optional: `USER` (default, a reporter) or `RESPONDER` (a responder account, which then sets up its
+own unit with `POST /api/responders/me`). Any other value gives 400; `ADMIN` can never be requested.
 
 201
 ```json
@@ -173,7 +175,7 @@ USER: own incidents only. ADMIN: all incidents. Optional query `status=PENDING|A
 
 ### GET /api/incidents/{id}  (USER owner, ADMIN)
 
-200 -> Incident. Errors: 403 `FORBIDDEN` (not owner), 404 `NOT_FOUND`.
+200 -> Incident. Errors: 403 `FORBIDDEN` (not the reporter, not an admin, and not the RESPONDER account it is assigned to), 404 `NOT_FOUND`.
 
 ### POST /api/incidents/{id}/dispatch  (ADMIN)
 
@@ -181,9 +183,9 @@ Retries assignment for a `PENDING` incident. No body.
 200 -> Incident (`ASSIGNED`, or still `PENDING` if no responder/service down).
 Errors: 403, 404, 409 `INVALID_STATE` (not `PENDING`).
 
-### POST /api/incidents/{id}/resolve  (ADMIN)
+### POST /api/incidents/{id}/resolve  (ADMIN, assigned RESPONDER)
 
-No body. Releases the responder and sets `RESOLVED`.
+No body. Allowed for an admin and for the RESPONDER account whose unit holds the incident. Releases the responder and sets `RESOLVED`.
 200 -> Incident. Errors: 403, 404, 409 `INVALID_STATE` (not `ASSIGNED`), 503 `SERVICE_UNAVAILABLE` (responder-service down; state unchanged).
 
 ## 5. Responder endpoints
@@ -191,8 +193,21 @@ No body. Releases the responder and sets `RESOLVED`.
 ### Responder object
 
 ```json
-{ "id": 1, "name": "Ambulance Alpha", "type": "AMBULANCE", "status": "BUSY", "zone": "North", "currentIncidentId": 11 }
+{ "id": 1, "name": "Ambulance Alpha", "type": "AMBULANCE", "status": "BUSY", "zone": "North", "currentIncidentId": 11, "userId": null }
 ```
+`userId` = the RESPONDER account that owns the unit; `null` for the seeded units.
+
+### POST /api/responders/me  (RESPONDER)
+
+A responder account sets up its own unit, `AVAILABLE` at once, so it is assigned like any seeded unit (after the
+lower-id units of its type). Request `{ "type": "AMBULANCE", "name": "Ambulance Sam", "zone": "North" }`; `name` and
+`zone` are optional (default name: `Ambulance <username>`, `Fire Truck <username>` or `Police Unit <username>`).
+201 -> Responder. Idempotent: one unit per account; a repeated call returns the existing unit unchanged.
+Errors: 400 `VALIDATION_ERROR`, 403 `FORBIDDEN` (not a RESPONDER account), 409 `NAME_TAKEN`.
+
+### GET /api/responders/me  (RESPONDER)
+
+200 -> the caller's own Responder. 403 for USER/ADMIN, 404 `NOT_FOUND` until the unit is set up.
 
 ### GET /api/responders  (USER, ADMIN)
 
@@ -254,8 +269,10 @@ Request
 ```
 200
 ```json
-{ "responderId": 1, "name": "Ambulance Alpha", "type": "AMBULANCE" }
+{ "responderId": 1, "name": "Ambulance Alpha", "type": "AMBULANCE", "userId": null }
 ```
+`userId` = RESPONDER account behind the unit (null for seeded units); incident-service stores it so that account may
+see and resolve the incident.
 409 `NO_RESPONDER_AVAILABLE` when no `AVAILABLE` responder of the mapped type exists.
 Idempotent: if the incident already holds a responder, return that responder with 200.
 
@@ -300,19 +317,21 @@ on malformed message, log and reject without requeue (stretch: dead-letter queue
 
 ## 10. Role matrix (summary)
 
-| Endpoint | Public | USER | ADMIN |
-|---|---|---|---|
-| POST /api/auth/register, /login | yes | yes | yes |
-| GET /api/auth/me | | yes | yes |
-| POST /api/incidents | | yes | yes |
-| GET /api/incidents, /{id} | | own only | all |
-| POST /api/incidents/{id}/dispatch, /resolve | | no (403) | yes |
-| GET /api/responders, /{id} | | yes | yes |
-| POST /api/responders, PATCH .../status | | no (403) | yes |
-| GET /api/notifications | | own only | all |
-| PATCH /api/notifications/{id}/read | | own only | yes |
-| GET /actuator/health (gateway) | yes | yes | yes |
-| GET /api/ops/health, /resilience, /traffic, /kubernetes | | no (403) | yes |
+| Endpoint | Public | USER | RESPONDER | ADMIN |
+|---|---|---|---|---|
+| POST /api/auth/register, /login | yes | yes | yes | yes |
+| GET /api/auth/me | | yes | yes | yes |
+| POST /api/incidents | | yes | no (403) | yes |
+| GET /api/incidents, /{id} | | own only | assigned to own unit | all |
+| POST /api/incidents/{id}/dispatch | | no (403) | no (403) | yes |
+| POST /api/incidents/{id}/resolve | | no (403) | assigned to own unit | yes |
+| GET /api/responders, /{id} | | yes | yes | yes |
+| POST /api/responders/me, GET /api/responders/me | | no (403) | yes (own unit) | no (403) |
+| POST /api/responders, PATCH .../status | | no (403) | no (403) | yes |
+| GET /api/notifications | | own only | own only | all |
+| PATCH /api/notifications/{id}/read | | own only | own only | yes |
+| GET /actuator/health (gateway) | yes | yes | yes | yes |
+| GET /api/ops/health, /resilience, /traffic, /kubernetes | | no (403) | no (403) | yes |
 
 ## 11. Operations API (administrator only, added for the operations command center)
 

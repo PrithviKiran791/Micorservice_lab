@@ -53,7 +53,7 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
     static final String HEADER_NAME = "X-User-Name";
     static final String HEADER_ROLE = "X-User-Role";
 
-    private static final Set<String> ROLES = Set.of("USER", "ADMIN");
+    private static final Set<String> ROLES = Set.of("USER", "ADMIN", "RESPONDER");
 
     private final SecretKey key;
     private final String issuer;

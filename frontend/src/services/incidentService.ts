@@ -1,7 +1,7 @@
 import type { CreateIncidentRequest, Incident, IncidentStatus } from '../types/api'
 import { http } from './http'
 
-// /api/incidents. A USER only receives their own incidents; an ADMIN receives all of them (decided by the backend).
+// /api/incidents. A USER receives their own incidents, a RESPONDER the incidents assigned to its unit, an ADMIN all of them (decided by the backend).
 export const incidentService = {
   async list(status?: IncidentStatus, signal?: AbortSignal): Promise<Incident[]> {
     const { data } = await http.get<Incident[]>('/incidents', { params: status ? { status } : undefined, signal })
@@ -25,7 +25,7 @@ export const incidentService = {
     return data
   },
 
-  /** ADMIN only. Frees the responder and marks an ASSIGNED incident RESOLVED. */
+  /** ADMIN, or the RESPONDER account the incident is assigned to. Frees the responder and marks an ASSIGNED incident RESOLVED. */
   async resolve(id: number): Promise<Incident> {
     const { data } = await http.post<Incident>(`/incidents/${id}/resolve`)
     return data

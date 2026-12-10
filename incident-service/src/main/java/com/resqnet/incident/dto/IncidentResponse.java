@@ -24,12 +24,14 @@ public record IncidentResponse(
     public record ReportedBy(Long userId, String username) {
     }
 
-    public record AssignedResponder(Long id, String name, String type) {
+    /** userId = the RESPONDER account behind the unit (null for seeded units). */
+    public record AssignedResponder(Long id, String name, String type, Long userId) {
     }
 
     public static IncidentResponse from(Incident i) {
         AssignedResponder responder = i.getAssignedResponderId() == null ? null
-                : new AssignedResponder(i.getAssignedResponderId(), i.getAssignedResponderName(), i.getAssignedResponderType());
+                : new AssignedResponder(i.getAssignedResponderId(), i.getAssignedResponderName(), i.getAssignedResponderType(),
+                        i.getAssignedResponderUserId());
         return new IncidentResponse(i.getId(), i.getType().name(), i.getSeverity().name(), i.getStatus().name(),
                 i.getDescription(), i.getLocationText(), i.getLatitude(), i.getLongitude(),
                 new ReportedBy(i.getReportedByUserId(), i.getReportedByUsername()), responder,

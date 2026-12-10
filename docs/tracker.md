@@ -10,10 +10,12 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
 | Item | Value |
 |---|---|
 | Phase | ALL PHASES (0-7) DONE; only owner-side checks remain (docs/FINAL_CHECKLIST.md section C) |
-| Next action | Owner checks the items under "NOT independently verified" in docs/TEST_REPORT.md, incl. the public link from a phone |
-| Blockers | None. Owner to try the public link from a phone on mobile data |
+| Next action | Refresh Minikube workloads from the locally built Java 25 images when the cluster is available; owner checks the public link from a phone |
+| Blockers | Minikube status check timed out; cluster rollout is not verified. Owner to try the public link from a phone on mobile data |
+| Java runtime | Java 25 LTS; all six service images rebuilt locally with Temurin 25.0.5.1 |
+| Minikube images | Existing cluster images have not been refreshed; Minikube status check timed out |
 | Web UI | built and deployed (frontend/, k8s/40-frontend.yaml, docs/FRONTEND.md); 41 unit tests + 7 gateway tests pass |
-| Last updated | 25 Nov 2026 |
+| Last updated | 01 Dec 2026 |
 
 ## Rubric tracker (8 criteria on the lab slide, photo in Documents/)
 
@@ -40,7 +42,7 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
 - [x] Project folder `C:\dev\resqnet-lite`, `git init`, `k8s/`, `docs/`, `postman/` created
 - [x] Copy the 9 documents into the repo (`AGENTS.md` at root, others in `docs/`)
 - [x] Five Spring Boot projects generated from start.spring.io (Java 17, Maven) and each `mvn clean compile` succeeds
-- [x] Images cached: `postgres:16` and `rabbitmq:3-management` are inside Minikube (`minikube image ls`) together with the 6 `resqnet/*:1.0` images, so the demo also runs offline; `eclipse-temurin:17-jre` is only a Docker build base and is on Docker Desktop
+- [x] Images cached: `postgres:16` and `rabbitmq:3-management` are inside Minikube (`minikube image ls`) together with the 6 `resqnet/*:1.0` images, so the demo also runs offline; `eclipse-temurin:17-jre` was the Docker build base
 
 ## Phase 1 - Foundation (Hours 0-4)
 
@@ -99,6 +101,7 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
 ## Stretch (only if every MVP item above is done)
 
 - [ ] `POST/PATCH /responders` admin endpoints (stretch, **not built**)
+- [x] Responder accounts (owner request): register as a responder, own unit via `POST/GET /api/responders/me`, see and resolve the assigned incident (built; **not yet deployed** to Minikube)
 - [ ] Scheduler: auto-retry `PENDING` incidents every 30 s (stretch, **not built**; admin dispatch is manual)
 - [ ] Static demo page (see `docs/ui.md`) (stretch, **not built**; Postman and scripts are the demo clients)
 - [~] 2 replicas of incident-service and gateway: incident-service x2 is **done and load-tested**; the gateway stays at 1 replica
@@ -176,6 +179,8 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
 | 25 Nov 2026 | Claude | Web UI (owner asked for a real interface): frontend/ React 19 + TypeScript + Vite + Tailwind + Router + Axios + Recharts; 11 pages incl. role-aware admin dispatch, notifications polling, client-side analytics. Backend untouched except api-gateway: lowest-priority `frontend` route (GET/HEAD, not /api /internal /actuator) and the JWT filter lets only that route through without a token; GatewayFrontendRouteTest 7/7. Dockerfile (node build -> nginx), k8s/40-frontend.yaml, deploy-minikube.ps1 and CI job extended. Deployed WITHOUT deleting the namespace (image load, apply, gateway restart); smoke test 37/37 afterwards; browser run: admin and reporter flows, responder outage, tampered token -> logout notice, USER blocked from /app/admin, mobile layout | Done |
 | 25 Nov 2026 | Claude | Operations command center (owner request: integrate the UI with all services and demonstrate the 8 lab criteria): audit in docs/INTEGRATION_AUDIT.md; GET /api/incidents/{id} and GET /api/responders/{id} now used by detail dialogs; backend addition only in api-gateway (`/api/ops/health|resilience|traffic|kubernetes`, ADMIN only, JwtVerifier, EurekaReader, KubernetesReader with read-only RBAC k8s/31-gateway-rbac.yaml), health components + metrics + circuit-breaker endpoints exposed inside the cluster in the 4 services; new pages Service health, Architecture (interactive SVG), Lab evaluation (status rules cannot pass on a file alone), Security (10 live 401/403/404 checks); role navigation per spec. Tests: JUnit 67/67 (gateway 30), frontend 57/57. Deployed without deleting the namespace. Live resilience run: fallback and recovery verified; finding: breaker stays CLOSED when Eureka has already dropped the responder (docs/LAB_EVALUATION.md) | Done |
 | 25 Nov 2026 | Claude | Interactive incident map (owner request): audit found latitude/longitude already supported end to end (create DTO, NUMERIC(9,6), responses) and responders without coordinates, so no backend change; Leaflet + React Leaflet on OpenStreetMap in frontend/src/components/map; operations overview rebuilt around the map with filters, critical queue, recent and no-position lists; location picker in the report form (click, drag, search, my location); responders shown as a panel without positions; polling refresh keeps the view; 15 map unit tests + 2 incident-service tests; verified in the browser against the live cluster (not deployed); docs/MAP.md | Done |
+| 01 Dec 2026 | Copilot | Upgraded all six Java services, CI, runtime images, build/deploy scripts, and active developer docs to Java 25 LTS; all six modules test-compiled, 69/69 JUnit tests passed, and six images built with Temurin 25.0.5.1. Minikube rollout not attempted after its status command timed out. | Done |
+| 10 Dec 2026 | Claude | Responder accounts (owner request): new role RESPONDER (auth Role + schema.sql widening `users_role_check`, gateway ROLES, incident/notification CurrentUser); register `accountType` USER/RESPONDER (never ADMIN); responder-service `POST/GET /responders/me` (unit AVAILABLE at once, one per account, `user_id` column) and `userId` in the assign response; incident-service stores `assigned_responder_user_id`, RESPONDER lists/reads/resolves only incidents of its own unit, cannot report or dispatch; frontend: Reporter/Responder choice on Register, My assignment page, RESPONDER navigation. Docs: API_CONTRACT, AUTHENTICATION, schema. Tests: JUnit 78/78 (clean build, JDK 25; +6 new), frontend 75/75, production build OK. Not deployed (waiting for owner OK) | Done |
 
 ## Command cheat sheet (demo day)
 

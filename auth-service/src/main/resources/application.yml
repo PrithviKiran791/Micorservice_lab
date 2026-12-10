@@ -14,6 +14,10 @@ spring:
     hibernate:
       ddl-auto: update     # dev/lab only (rule R-DB-1); Flyway is future work
     open-in-view: false
+    defer-datasource-initialization: true   # run schema.sql AFTER Hibernate created the table
+  sql:
+    init:
+      mode: always         # schema.sql widens the role CHECK constraint (adds RESPONDER)
 
 jwt:
   secret: ${JWT_SECRET}                    # at least 32 characters, no default on purpose (R-SE-6)

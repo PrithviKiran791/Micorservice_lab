@@ -37,7 +37,7 @@ CREATE TABLE users (
     id             BIGSERIAL PRIMARY KEY,
     username       VARCHAR(50)  NOT NULL UNIQUE,
     password_hash  VARCHAR(100) NOT NULL,              -- BCrypt
-    role           VARCHAR(10)  NOT NULL CHECK (role IN ('USER','ADMIN')),
+    role           VARCHAR(10)  NOT NULL CHECK (role IN ('USER','ADMIN','RESPONDER')),
     enabled        BOOLEAN      NOT NULL DEFAULT TRUE,
     created_at     TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
@@ -62,6 +62,7 @@ CREATE TABLE incidents (
     assigned_responder_id    BIGINT,                    -- logical ref to responder_db.responders.id
     assigned_responder_name  VARCHAR(100),
     assigned_responder_type  VARCHAR(15),               -- AMBULANCE | FIRE_TRUCK | POLICE (API contract shows it)
+    assigned_responder_user_id BIGINT,                  -- RESPONDER account behind the unit (null for seeded units); may see/resolve it
     created_at               TIMESTAMPTZ  NOT NULL DEFAULT now(),
     updated_at               TIMESTAMPTZ  NOT NULL DEFAULT now(),
     resolved_at              TIMESTAMPTZ
@@ -110,6 +111,7 @@ CREATE TABLE responders (
     status               VARCHAR(10)  NOT NULL CHECK (status IN ('AVAILABLE','BUSY','OFFLINE')),
     zone                 VARCHAR(50),
     current_incident_id  BIGINT,                         -- logical ref to incident_db.incidents.id
+    user_id              BIGINT UNIQUE,                  -- logical ref to auth_db.users.id (self-registered RESPONDER); null for seeded units
     updated_at           TIMESTAMPTZ  NOT NULL DEFAULT now(),
     CONSTRAINT chk_busy_has_incident CHECK (
         (status = 'BUSY' AND current_incident_id IS NOT NULL) OR

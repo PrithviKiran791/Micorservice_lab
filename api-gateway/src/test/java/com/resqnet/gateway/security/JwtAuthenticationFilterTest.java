@@ -120,6 +120,17 @@ class JwtAuthenticationFilterTest {
     }
 
     @Test
+    void responderRoleTokenIsForwardedWithItsRole() {
+        String token = token(SECRET, ISSUER, "RESPONDER", Instant.now().plusSeconds(600));
+        MockServerWebExchange exchange = exchange(HttpMethod.GET, "/api/responders/me", "Bearer " + token);
+
+        filter.filter(exchange, chain).block();
+
+        assertNotNull(forwarded.get());
+        assertEquals("RESPONDER", forwarded.get().getHeaders().getFirst("X-User-Role"));
+    }
+
+    @Test
     void validTokenIsForwardedWithTrustedIdentityHeaders() {
         String token = token(SECRET, ISSUER, "USER", Instant.now().plusSeconds(600));
         MockServerWebExchange exchange = exchange(HttpMethod.GET, "/api/incidents", "Bearer " + token);

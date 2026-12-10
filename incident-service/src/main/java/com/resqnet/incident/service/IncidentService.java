@@ -49,6 +49,7 @@ public class IncidentService {
      *  1. save as REPORTED (committed),  2. ask responder-service,  3. save ASSIGNED or PENDING.
      */
     public IncidentResponse create(CurrentUser user, CreateIncidentRequest request) {
+        user.requireReporter();
         Incident incident = repository.save(new Incident(request.type(), request.severity(),
                 request.description(), request.locationText(), request.latitude(), request.longitude(),
                 user.id(), user.username()));
@@ -79,10 +80,10 @@ public class IncidentService {
         return IncidentResponse.from(incident);
     }
 
-    /** Admin closes an ASSIGNED incident: free the responder first, then mark RESOLVED. */
+    /** An admin, or the assigned RESPONDER account, closes an ASSIGNED incident: free the responder first, then mark RESOLVED. */
     public IncidentResponse resolve(CurrentUser user, Long id) {
-        user.requireAdmin();
         Incident incident = find(id);
+        user.requireAdminOrAssignedResponder(incident.getAssignedResponderUserId());
         if (incident.getStatus() != IncidentStatus.ASSIGNED) {
             throw invalidState("Only an ASSIGNED incident can be resolved");
         }
@@ -94,12 +95,15 @@ public class IncidentService {
         return IncidentResponse.from(incident);
     }
 
-    /** USER sees only own incidents, ADMIN sees all; optional status filter. */
+    /** USER sees only own incidents, RESPONDER the incidents assigned to it, ADMIN sees all; optional status filter. */
     public List<IncidentResponse> list(CurrentUser user, IncidentStatus status) {
         List<Incident> found;
         if (user.isAdmin()) {
             found = status == null ? repository.findAllByOrderByCreatedAtDesc()
                     : repository.findByStatusOrderByCreatedAtDesc(status);
+        } else if (user.isResponder()) {
+            found = status == null ? repository.findByAssignedResponderUserIdOrderByCreatedAtDesc(user.id())
+                    : repository.findByAssignedResponderUserIdAndStatusOrderByCreatedAtDesc(user.id(), status);
         } else {
             found = status == null ? repository.findByReportedByUserIdOrderByCreatedAtDesc(user.id())
                     : repository.findByReportedByUserIdAndStatusOrderByCreatedAtDesc(user.id(), status);
@@ -109,7 +113,7 @@ public class IncidentService {
 
     public IncidentResponse get(CurrentUser user, Long id) {
         Incident incident = find(id);
-        user.requireOwnerOrAdmin(incident.getReportedByUserId());
+        user.requireOwnerOrAdmin(incident.getReportedByUserId(), incident.getAssignedResponderUserId());
         return IncidentResponse.from(incident);
     }
 
@@ -123,7 +127,7 @@ public class IncidentService {
 
         if (result.isPresent()) {
             AssignedResponder r = result.get();
-            incident.markAssigned(r.responderId(), r.name(), r.type());
+            incident.markAssigned(r.responderId(), r.name(), r.type(), r.userId());
         } else {
             incident.markPending();
         }

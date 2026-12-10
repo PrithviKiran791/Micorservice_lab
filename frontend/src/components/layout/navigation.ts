@@ -20,6 +20,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { to: '/app/overview', label: 'Overview', icon: LayoutDashboard, roles: ['USER'] },
   { to: '/app/admin', label: 'Operations overview', icon: ShieldCheck, roles: ['ADMIN'] },
+  { to: '/app/assignment', label: 'My assignment', icon: Truck, roles: ['RESPONDER'] },
   { to: '/app/report', label: 'Report emergency', icon: Siren, roles: ['USER'] },
   { to: '/app/incidents', label: 'Incidents', icon: ClipboardList, roles: ['USER', 'ADMIN'], labelFor: { USER: 'My incidents' } },
   { to: '/app/responders', label: 'Responders', icon: Truck, roles: ['ADMIN'] },
@@ -30,7 +31,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/app/lab', label: 'Lab evaluation', icon: ClipboardCheck, roles: ['ADMIN'] },
   { to: '/app/security', label: 'Security', icon: Lock, roles: ['ADMIN'] },
   { to: '/app/settings', label: 'Settings', icon: Settings, roles: ['ADMIN'] },
-  { to: '/app/settings', label: 'Profile', icon: UserCircle, roles: ['USER'] },
+  { to: '/app/settings', label: 'Profile', icon: UserCircle, roles: ['USER', 'RESPONDER'] },
 ]
 
 export function navFor(role: Role | undefined): NavItem[] {
@@ -40,5 +41,7 @@ export function navFor(role: Role | undefined): NavItem[] {
 
 /** Where a user lands after signing in. */
 export function homeFor(role: Role | undefined): string {
-  return role === 'ADMIN' ? '/app/admin' : '/app/overview'
+  if (role === 'ADMIN') return '/app/admin'
+  if (role === 'RESPONDER') return '/app/assignment'
+  return '/app/overview'
 }

@@ -73,6 +73,16 @@ class AuthServiceTest {
     }
 
     @Test
+    void responderAccountTypeCreatesResponderRole() {
+        when(userRepository.existsByUsername("sam")).thenReturn(false);
+        when(userRepository.saveAndFlush(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        UserResponse response = authService.register(new RegisterRequest("sam", "Pass@1234", "RESPONDER"));
+
+        assertEquals("RESPONDER", response.role());
+    }
+
+    @Test
     void wrongPasswordReturns401InvalidCredentials() {
         User user = new User("asha", encoder.encode("Pass@1234"), Role.USER);
         when(userRepository.findByUsername("asha")).thenReturn(Optional.of(user));

@@ -17,6 +17,11 @@ public interface ResponderRepository extends JpaRepository<Responder, Long> {
 
     List<Responder> findAllByOrderByIdAsc();
 
+    /** The unit owned by a self-registered RESPONDER account. */
+    Optional<Responder> findByUserId(Long userId);
+
+    boolean existsByName(String name);
+
     List<Responder> findByStatusOrderByIdAsc(ResponderStatus status);
 
     List<Responder> findByTypeOrderByIdAsc(ResponderType type);

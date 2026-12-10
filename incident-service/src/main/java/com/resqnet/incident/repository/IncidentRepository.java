@@ -16,4 +16,9 @@ public interface IncidentRepository extends JpaRepository<Incident, Long> {
     List<Incident> findByReportedByUserIdOrderByCreatedAtDesc(Long userId);
 
     List<Incident> findByReportedByUserIdAndStatusOrderByCreatedAtDesc(Long userId, IncidentStatus status);
+
+    /** Incidents handled by a self-registered RESPONDER account. */
+    List<Incident> findByAssignedResponderUserIdOrderByCreatedAtDesc(Long userId);
+
+    List<Incident> findByAssignedResponderUserIdAndStatusOrderByCreatedAtDesc(Long userId, IncidentStatus status);
 }

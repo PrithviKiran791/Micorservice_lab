@@ -27,7 +27,7 @@ and passes the verified identity to services through trusted headers.
 | Library | jjwt 0.12.x |
 | Issuer (`iss`) | `resqnet-auth` (env `JWT_ISSUER`) |
 | Subject (`sub`) | user id as string, e.g. `"2"` |
-| Custom claims | `username` (string), `role` (`USER` or `ADMIN`) |
+| Custom claims | `username` (string), `role` (`USER`, `RESPONDER` or `ADMIN`) |
 | Issued at (`iat`) / Expiry (`exp`) | Expiry from `JWT_EXPIRY_MINUTES`, default **120** (long enough for the demo) |
 | Secret | env `JWT_SECRET`, at least 32 characters (256 bits); same value in auth-service and gateway |
 | Transport | `Authorization: Bearer <token>` header only (no cookies, no query string) |
@@ -70,7 +70,7 @@ Implement a `GlobalFilter` with `Ordered.HIGHEST_PRECEDENCE` (class name suggest
 3. Read `Authorization`. If absent or not prefixed `Bearer `, respond 401.
 4. Parse with `Jwts.parser().verifyWith(key).requireIssuer(issuer).build().parseSignedClaims(token)`.
    Any `JwtException` (bad signature, expired, malformed) -> 401.
-5. Require `sub`, `username`, `role` claims and `role` in {`USER`,`ADMIN`}; otherwise 401.
+5. Require `sub`, `username`, `role` claims and `role` in {`USER`,`RESPONDER`,`ADMIN`}; otherwise 401.
 6. Add `X-User-Id`, `X-User-Name`, `X-User-Role` and continue the chain.
 
 401 response (written directly by the filter, `Content-Type: application/json`):
@@ -91,21 +91,24 @@ Failures return 403 with code `FORBIDDEN`.
 
 ### Role matrix
 
-| Endpoint | Public | USER | ADMIN |
-|---|---|---|---|
-| POST /api/auth/register, /login | yes | yes | yes |
-| GET /api/auth/me | | yes | yes |
-| POST /api/incidents | | yes | yes |
-| GET /api/incidents | | own only | all |
-| GET /api/incidents/{id} | | owner only | yes |
-| POST /api/incidents/{id}/dispatch | | 403 | yes |
-| POST /api/incidents/{id}/resolve | | 403 | yes |
-| GET /api/responders, /{id} | | yes | yes |
-| POST /api/responders | | 403 | yes |
-| PATCH /api/responders/{id}/status | | 403 | yes |
-| GET /api/notifications | | own only | all |
-| PATCH /api/notifications/{id}/read | | owner only | yes |
-| GET /api/ops/health, /resilience, /traffic, /kubernetes | | 403 | yes (answered by the gateway itself, see API_CONTRACT section 11) |
+RESPONDER accounts are created by public registration with `"accountType": "RESPONDER"`; ADMIN can never be self-registered.
+
+| Endpoint | Public | USER | RESPONDER | ADMIN |
+|---|---|---|---|---|
+| POST /api/auth/register, /login | yes | yes | yes | yes |
+| GET /api/auth/me | | yes | yes | yes |
+| POST /api/incidents | | yes | 403 | yes |
+| GET /api/incidents | | own only | assigned to own unit | all |
+| GET /api/incidents/{id} | | owner only | assigned to own unit | yes |
+| POST /api/incidents/{id}/dispatch | | 403 | 403 | yes |
+| POST /api/incidents/{id}/resolve | | 403 | assigned to own unit | yes |
+| GET /api/responders, /{id} | | yes | yes | yes |
+| POST, GET /api/responders/me | | 403 | own unit | 403 |
+| POST /api/responders | | 403 | 403 | yes |
+| PATCH /api/responders/{id}/status | | 403 | 403 | yes |
+| GET /api/notifications | | own only | own only | all |
+| PATCH /api/notifications/{id}/read | | owner only | owner only | yes |
+| GET /api/ops/health, /resilience, /traffic, /kubernetes | | 403 | 403 | yes (answered by the gateway itself, see API_CONTRACT section 11) |
 
 Internal endpoints (`/internal/**`) carry no user identity and are protected by network isolation (ClusterIP, not routed).
 

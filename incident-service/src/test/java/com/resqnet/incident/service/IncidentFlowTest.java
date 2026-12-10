@@ -59,7 +59,7 @@ import static org.mockito.Mockito.verify;
 @Testcontainers
 class IncidentFlowTest {
 
-    enum Mode { ASSIGN_OK, CONFLICT, SLOW, SERVER_ERROR }
+    enum Mode { ASSIGN_OK, ASSIGN_TO_ACCOUNT, CONFLICT, SLOW, SERVER_ERROR }
 
     @Container
     @ServiceConnection
@@ -98,6 +98,8 @@ class IncidentFlowTest {
     final CurrentUser asha = new CurrentUser(2L, "asha", "USER");
     final CurrentUser ravi = new CurrentUser(3L, "ravi", "USER");
     final CurrentUser admin = new CurrentUser(1L, "admin", "ADMIN");
+    final CurrentUser sam = new CurrentUser(50L, "sam", "RESPONDER");     // owns unit 10 in the fake responder-service
+    final CurrentUser lee = new CurrentUser(51L, "lee", "RESPONDER");     // a different responder account
 
     @BeforeEach
     void reset() throws IOException {
@@ -264,6 +266,35 @@ class IncidentFlowTest {
         assertEquals(IncidentStatus.ASSIGNED, repository.findById(assigned.id()).orElseThrow().getStatus());
     }
 
+    // ---- self-registered RESPONDER accounts ----------------------------------------------------
+
+    @Test
+    void assignedResponderAccountSeesAndResolvesItsOwnIncident() {
+        mode.set(Mode.ASSIGN_TO_ACCOUNT);
+        IncidentResponse assigned = report(asha);
+        assertEquals(50L, assigned.assignedResponder().userId());
+
+        assertEquals(1, service.list(sam, null).size());
+        assertEquals(assigned.id(), service.get(sam, assigned.id()).id());
+
+        IncidentResponse resolved = service.resolve(sam, assigned.id());
+        assertEquals("RESOLVED", resolved.status());
+        assertEquals(1, releaseCalls.get());
+    }
+
+    @Test
+    void otherResponderAccountCannotSeeOrResolve_403_andResponderCannotReportOrDispatch() {
+        mode.set(Mode.ASSIGN_TO_ACCOUNT);
+        IncidentResponse assigned = report(asha);
+
+        assertEquals(0, service.list(lee, null).size());
+        assertEquals("FORBIDDEN", assertThrows(ApiException.class, () -> service.get(lee, assigned.id())).getCode());
+        assertEquals("FORBIDDEN", assertThrows(ApiException.class, () -> service.resolve(lee, assigned.id())).getCode());
+        assertEquals("FORBIDDEN", assertThrows(ApiException.class, () -> service.dispatch(sam, assigned.id())).getCode());
+        assertEquals("FORBIDDEN", assertThrows(ApiException.class, () -> report(sam)).getCode());
+        assertEquals(IncidentStatus.ASSIGNED, repository.findById(assigned.id()).orElseThrow().getStatus());
+    }
+
     @Test
     void userCannotDispatchOrResolve_403() {
         IncidentResponse r = report(asha);
@@ -405,6 +436,7 @@ class IncidentFlowTest {
                 switch (mode.get()) {
                     case CONFLICT -> { status = 409; body = "{\"code\":\"NO_RESPONDER_AVAILABLE\"}"; }
                     case SERVER_ERROR -> { status = 500; body = "{}"; }
+                    case ASSIGN_TO_ACCOUNT -> body = "{\"responderId\":10,\"name\":\"Ambulance sam\",\"type\":\"AMBULANCE\",\"userId\":50}";
                     case SLOW -> {
                         try { Thread.sleep(3000); } catch (InterruptedException ignored) { }
                         body = "{\"responderId\":1,\"name\":\"Ambulance Alpha\",\"type\":\"AMBULANCE\"}";

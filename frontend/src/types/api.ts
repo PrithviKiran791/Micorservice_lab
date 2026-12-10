@@ -1,6 +1,7 @@
 // Types that mirror docs/API_CONTRACT.md exactly. Nothing here is invented: every value below exists in the backend.
 
-export type Role = 'USER' | 'ADMIN'
+/** USER reports incidents, RESPONDER handles the incident assigned to its own unit, ADMIN manages everything. */
+export type Role = 'USER' | 'ADMIN' | 'RESPONDER'
 
 export type IncidentType = 'MEDICAL' | 'FIRE' | 'POLICE'
 export type Severity = 'LOW' | 'MEDIUM' | 'CRITICAL'
@@ -44,6 +45,8 @@ export interface AssignedResponder {
   id: number
   name: string
   type: ResponderType
+  /** The RESPONDER account behind the unit; null for the seeded units. */
+  userId?: number | null
 }
 
 export interface Incident {
@@ -72,6 +75,13 @@ export interface CreateIncidentRequest {
   longitude?: number
 }
 
+/** Body of POST /api/responders/me: a RESPONDER account sets up its own unit. */
+export interface RegisterResponderRequest {
+  type: ResponderType
+  name?: string
+  zone?: string
+}
+
 // ---- responders ---------------------------------------------------------------------------------------------------
 export interface Responder {
   id: number
@@ -80,6 +90,8 @@ export interface Responder {
   status: ResponderStatus
   zone: string | null
   currentIncidentId: number | null
+  /** The RESPONDER account that owns this unit; null for the seeded units. */
+  userId?: number | null
 }
 
 // ---- notifications -------------------------------------------------------------------------------------------------

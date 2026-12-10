@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { authService } from '../services/authService'
+import { responderService } from '../services/responderService'
 import { UNAUTHORIZED_EVENT } from '../services/http'
 import { tokenStore, type Session } from '../services/tokenStore'
-import type { AuthUser } from '../types/api'
+import type { AuthUser, RegisterResponderRequest } from '../types/api'
 import { getTokenExpiryMs } from '../utils/jwt'
 
 interface AuthState {
@@ -14,8 +15,11 @@ interface AuthState {
   /** True after an automatic sign-out caused by an expired or rejected token (the login page shows a notice). */
   sessionExpired: boolean
   login: (username: string, password: string) => Promise<AuthUser>
-  /** Creates a reporter account (the backend always assigns the role USER) and signs the user in. */
-  register: (username: string, password: string) => Promise<AuthUser>
+  /**
+   * Creates an account and signs the user in. Without "responder" it is a reporter (USER).
+   * With "responder" it is a RESPONDER account, and its own unit is set up straight away (AVAILABLE at once).
+   */
+  register: (username: string, password: string, responder?: RegisterResponderRequest) => Promise<AuthUser>
   logout: () => void
   dismissExpiredNotice: () => void
 }
@@ -48,9 +52,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const register = useCallback(
-    async (username: string, password: string): Promise<AuthUser> => {
-      await authService.register(username, password)
-      return login(username, password)
+    async (username: string, password: string, responder?: RegisterResponderRequest): Promise<AuthUser> => {
+      await authService.register(username, password, responder ? 'RESPONDER' : 'USER')
+      const user = await login(username, password)
+      if (responder) {
+        // If this fails (for example responder-service is down) the account still exists;
+        // the "My assignment" page offers to set the unit up again.
+        try {
+          await responderService.registerMine(responder)
+        } catch {
+          /* handled on the My assignment page */
+        }
+      }
+      return user
     },
     [login],
   )

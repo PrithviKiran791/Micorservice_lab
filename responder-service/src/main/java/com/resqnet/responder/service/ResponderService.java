@@ -3,6 +3,7 @@ package com.resqnet.responder.service;
 import com.resqnet.responder.dto.AssignRequest;
 import com.resqnet.responder.dto.AssignResponse;
 import com.resqnet.responder.dto.ReleaseRequest;
+import com.resqnet.responder.dto.RegisterResponderRequest;
 import com.resqnet.responder.dto.ReleaseResponse;
 import com.resqnet.responder.dto.ResponderResponse;
 import com.resqnet.responder.exception.ApiException;
@@ -49,6 +50,46 @@ public class ResponderService {
     public ResponderResponse get(Long id) {
         return ResponderResponse.from(repository.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", "Responder not found")));
+    }
+
+    /** The caller's own unit (RESPONDER accounts only). 404 if it has not been set up yet. */
+    @Transactional(readOnly = true)
+    public ResponderResponse mine(Long userId) {
+        return ResponderResponse.from(repository.findByUserId(userId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "NOT_FOUND", "You have no responder unit yet")));
+    }
+
+    /**
+     * Creates the caller's own unit, AVAILABLE at once, so it can be assigned like any seeded unit.
+     * Idempotent: a second call returns the existing unit unchanged (one unit per account).
+     */
+    @Transactional
+    public ResponderResponse registerMine(Long userId, String username, RegisterResponderRequest request) {
+        var existing = repository.findByUserId(userId);
+        if (existing.isPresent()) {
+            return ResponderResponse.from(existing.get());
+        }
+        String name = (request.name() == null || request.name().isBlank())
+                ? defaultName(request.type(), username) : request.name().trim();
+        if (repository.existsByName(name)) {
+            throw new ApiException(HttpStatus.CONFLICT, "NAME_TAKEN", "A responder with this name already exists");
+        }
+        Responder saved = repository.saveAndFlush(new Responder(name, request.type(), blankToNull(request.zone()), userId));
+        log.info("responder unit id={} ({}) registered by userId={}", saved.getId(), saved.getType(), userId);
+        return ResponderResponse.from(saved);
+    }
+
+    private static String defaultName(ResponderType type, String username) {
+        String kind = switch (type) {
+            case AMBULANCE -> "Ambulance";
+            case FIRE_TRUCK -> "Fire Truck";
+            case POLICE -> "Police Unit";
+        };
+        return kind + " " + username;
+    }
+
+    private static String blankToNull(String s) {
+        return s == null || s.isBlank() ? null : s.trim();
     }
 
     /**
@@ -110,6 +151,6 @@ public class ResponderService {
     }
 
     private AssignResponse toAssignResponse(Responder r) {
-        return new AssignResponse(r.getId(), r.getName(), r.getType().name());
+        return new AssignResponse(r.getId(), r.getName(), r.getType().name(), r.getUserId());
     }
 }

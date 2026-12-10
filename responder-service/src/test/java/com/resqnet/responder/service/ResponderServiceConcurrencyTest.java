@@ -3,6 +3,9 @@ package com.resqnet.responder.service;
 import com.resqnet.responder.dto.AssignRequest;
 import com.resqnet.responder.dto.AssignResponse;
 import com.resqnet.responder.dto.ReleaseRequest;
+import com.resqnet.responder.dto.RegisterResponderRequest;
+import com.resqnet.responder.dto.ResponderResponse;
+import com.resqnet.responder.model.ResponderType;
 import com.resqnet.responder.exception.ApiException;
 import com.resqnet.responder.model.IncidentType;
 import com.resqnet.responder.model.Responder;
@@ -123,5 +126,38 @@ class ResponderServiceConcurrencyTest {
                 () -> service.release(a.responderId(), new ReleaseRequest(9999L)));
 
         assertEquals("INVALID_STATE", ex.getCode());
+    }
+
+    @Test
+    void responderAccountRegistersOwnUnit_idempotent_andGetsAssignedWhenSeededUnitsAreBusy() {
+        Long unitId = null;
+        try {
+            ResponderResponse unit = service.registerMine(50L, "sam",
+                    new RegisterResponderRequest(ResponderType.FIRE_TRUCK, null, "North"));
+            unitId = unit.id();
+            assertEquals("Fire Truck sam", unit.name());
+            assertEquals("AVAILABLE", unit.status());
+            assertEquals(50L, unit.userId());
+            assertEquals(unit.id(), service.registerMine(50L, "sam",
+                    new RegisterResponderRequest(ResponderType.POLICE, "Other", null)).id());   // one unit per account
+            assertEquals(unit.id(), service.mine(50L).id());
+
+            // the 3 seeded fire trucks are taken first (lowest ids); the 4th fire goes to sam's unit
+            for (long i = 0; i < 3; i++) {
+                service.assign(new AssignRequest(5001L + i, IncidentType.FIRE, "LOW"));
+            }
+            AssignResponse fourth = service.assign(new AssignRequest(5004L, IncidentType.FIRE, "LOW"));
+            assertEquals(unit.id(), fourth.responderId());
+            assertEquals(50L, fourth.userId());
+        } finally {
+            if (unitId != null) {
+                repository.deleteById(unitId);   // keep the seeded 3-per-type setup for the other tests
+            }
+        }
+    }
+
+    @Test
+    void accountWithoutUnitGets404() {
+        assertEquals("NOT_FOUND", assertThrows(ApiException.class, () -> service.mine(777L)).getCode());
     }
 }

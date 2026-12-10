@@ -35,21 +35,22 @@ public class AuthService {
 
     /**
      * Creates a new account. @Transactional = the save either fully happens or not at all.
-     * The role is always USER; nobody can self-register as ADMIN.
+     * The role is USER, or RESPONDER when accountType says so; nobody can self-register as ADMIN.
      */
     @Transactional
     public UserResponse register(RegisterRequest request) {
         if (userRepository.existsByUsername(request.username())) {
             throw usernameTaken();
         }
-        User user = new User(request.username(), passwordEncoder.encode(request.password()), Role.USER);
+        Role role = "RESPONDER".equals(request.accountType()) ? Role.RESPONDER : Role.USER;
+        User user = new User(request.username(), passwordEncoder.encode(request.password()), role);
         try {
             user = userRepository.saveAndFlush(user);
         } catch (DataIntegrityViolationException e) {
             // Two simultaneous registrations passed the check above; the unique constraint caught the second.
             throw usernameTaken();
         }
-        log.info("Registered user id={}", user.getId());
+        log.info("Registered user id={} role={}", user.getId(), user.getRole());
         return UserResponse.from(user);
     }
 

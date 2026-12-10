@@ -43,6 +43,10 @@ public class Responder {
     @Column(name = "current_incident_id")
     private Long currentIncidentId;
 
+    /** The auth-service user who IS this responder (self-registered RESPONDER account); null for seeded units. */
+    @Column(name = "user_id", unique = true)
+    private Long userId;
+
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
@@ -55,6 +59,12 @@ public class Responder {
         this.type = type;
         this.zone = zone;
         this.status = ResponderStatus.AVAILABLE;
+    }
+
+    /** A responder unit owned by a self-registered RESPONDER account. */
+    public Responder(String name, ResponderType type, String zone, Long userId) {
+        this(name, type, zone);
+        this.userId = userId;
     }
 
     @PrePersist
@@ -82,4 +92,5 @@ public class Responder {
     public String getZone() { return zone; }
     public Long getCurrentIncidentId() { return currentIncidentId; }
     public Instant getUpdatedAt() { return updatedAt; }
+    public Long getUserId() { return userId; }
 }
