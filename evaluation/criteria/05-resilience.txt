@@ -1,0 +1,134 @@
+===== 05 Resilience: 2026-12-04T11:23:02+05:30 =====
+Circuit breaker before:
+  incident-service-b64fc9594-5rfr4: {'responderService': ('CLOSED', 'failed=0', 'notPermitted=0')}
+  incident-service-b64fc9594-kj2sj: {'responderService': ('CLOSED', 'failed=0', 'notPermitted=0')}
+$ kubectl -n resqnet scale deploy/responder-service --replicas=0
+deployment.apps/responder-service scaled
+$ kubectl -n resqnet wait --for=delete pod -l app=responder-service --timeout=120s
+pod/responder-service-794465b9fc-ppdbq condition met
+NAME                READY   UP-TO-DATE   AVAILABLE   AGE
+responder-service   0/0     0            0           8d
+
+Calls while responder-service is down:
+POST /api/auth/login (user)                 -> HTTP 200 in 190 ms
+POST /api/incidents                         -> HTTP 201 in 69 ms, status=PENDING, id=40, by incident-service-b64fc9594-5rfr4
+GET /api/responders                          -> HTTP 503 in 14 ms body={'timestamp': '2026-12-04T05:53:15Z', 'status': 503, 'error': 'Service Unavailable', 'code': 'SERVICE_UNAVAILABLE', 'message': 'Downstream service is unavailable', 'path': '/api/responders'}
+GET /api/incidents                           -> HTTP 200 in 33 ms, 3 items
+GET /api/notifications                       -> HTTP 200 in 29 ms, 3 items
+PENDING_ID=40
+
+Circuit breaker while down:
+  incident-service-b64fc9594-5rfr4: {'responderService': ('CLOSED', 'failed=0', 'notPermitted=0')}
+  incident-service-b64fc9594-kj2sj: {'responderService': ('CLOSED', 'failed=0', 'notPermitted=0')}
+
+incident-service log for incident 40 (why PENDING):
+2026-12-04T05:53:15.194Z  INFO 1 --- [incident-service] [nio-8082-exec-1] c.r.incident.service.IncidentService     : incidentId=40 created by userId=44 type=FIRE severity=MEDIUM
+2026-12-04T05:53:15.204Z  WARN 1 --- [incident-service] [nio-8082-exec-1] c.r.incident.client.ResponderClient      : incidentId=40 FALLBACK used (responder-service unavailable): java.lang.IllegalArgumentException: Service Instance cannot be null, serviceId: responder-service
+2026-12-04T05:53:15.212Z  INFO 1 --- [incident-service] [nio-8082-exec-1] c.r.incident.service.IncidentService     : incidentId=40 result=PENDING responderId=null
+2026-12-04T05:53:15.216Z  INFO 1 --- [incident-service] [nio-8082-exec-1] c.r.i.messaging.IncidentEventPublisher   : incidentId=40 published incident.pending eventId=acca7a94-e401-4996-9bb1-28fb9e30adc4
+
+$ kubectl -n resqnet scale deploy/responder-service --replicas=1
+deployment.apps/responder-service scaled
+Waiting for deployment "responder-service" rollout to finish: 0 of 1 updated replicas are available...
+deployment "responder-service" successfully rolled out
+  Ready after 16 s
+Waiting 35 s for Eureka registration and the gateway/client caches to refresh...
+
+Admin dispatches the PENDING incident 40:
+POST /api/auth/login (admin) -> HTTP 200 in 210 ms
+attempt 1: POST /api/incidents/40/dispatch -> HTTP 200 in 236 ms, status=PENDING, responder=None
+attempt 2: POST /api/incidents/40/dispatch -> HTTP 200 in 43 ms, status=PENDING, responder=None
+attempt 3: POST /api/incidents/40/dispatch -> HTTP 200 in 62 ms, status=PENDING, responder=None
+attempt 4: POST /api/incidents/40/dispatch -> HTTP 200 in 54 ms, status=PENDING, responder=None
+attempt 5: POST /api/incidents/40/dispatch -> HTTP 200 in 71 ms, status=PENDING, responder=None
+attempt 6: POST /api/incidents/40/dispatch -> HTTP 200 in 41 ms, status=PENDING, responder=None
+
+Why attempts 1-6 stayed PENDING (responder-service log):
+2026-12-04T05:55:00.958Z  INFO 1 --- [responder-service] [io-8083-exec-10] c.r.responder.service.ResponderService   : assign incidentId=40 no FIRE_TRUCK available
+2026-12-04T05:55:10.999Z  INFO 1 --- [responder-service] [nio-8083-exec-4] c.r.responder.service.ResponderService   : assign incidentId=40 no FIRE_TRUCK available
+=> responder-service is back and answering; there is simply no free FIRE_TRUCK (all 3 on old incidents 22, 25, 30).
+$ POST /api/incidents/22/resolve (admin) - frees Fire Truck One
+  HTTP 200
+attempt 1: POST /api/incidents/40/dispatch -> HTTP 200 in 61 ms, status=ASSIGNED, responder=Fire Truck One
+
+===== Failover: .\scripts\demo-failover.ps1 -BaseUrl http://localhost:8080 (2026-12-04T11:25:35.7226327+05:30) =====
+
+=== 1. Two incident-service pods are running
+PASS  two incident-service pods are Ready                                    
+PASS  requests are answered by both pods                                     -> incident-service-b64fc9594-5rfr4, incident-service-b64fc9594-kj2sj
+
+=== 2. Delete pod incident-service-b64fc9594-5rfr4 while requests keep flowing (30 s)
+   t=3.2s  kubectl delete pod incident-service-b64fc9594-5rfr4
+PASS  all 117 requests during the failover returned HTTP 200                 -> 0 failed
+PASS  no request was slow (every answer under 2 s)                           -> slowest 1081 ms
+
+=== 3. Kubernetes replaced the pod
+PASS  two Ready incident-service pods again                                  
+PASS  the deleted pod was replaced by a new one                              -> incident-service-b64fc9594-2nvrf, incident-service-b64fc9594-kj2sj
+PASS  both pods answer again                                                 -> incident-service-b64fc9594-2nvrf, incident-service-b64fc9594-kj2sj
+
+demo-failover: 7 passed, 0 failed
+
+
+--- Code
+18: * @CircuitBreaker wraps each method in a "breaker" (settings in application.yml, name "responderService").
+43:    @CircuitBreaker(name = "responderService", fallbackMethod = "assignFallback")
+58:    public Optional<AssignedResponder> assignFallback(AssignRequest request, Throwable cause) {
+59:        log.warn("incidentId={} FALLBACK used (responder-service unavailable): {}", request.incidentId(), cause.toString());
+64:    @CircuitBreaker(name = "responderService", fallbackMethod = "releaseFallback")
+[incident-service/src/main/resources/application.yml resilience4j block]
+1:resilience4j:
+29: * every retry asks the load balancer again, so it usually lands on a healthy copy and the caller never
+59:                        .filters(f -> retryGets(f.setRequestHeader("X-Gateway-Prefix", "/")))   // a UI pod being replaced must not show an error page
+72:    /** Filters shared by every route: strip "/api", tell the service about it, retry failed GETs. */
+74:        return retryGets(f.stripPrefix(1).setRequestHeader("X-Gateway-Prefix", "/api"));
+77:    /** Retry policy for idempotent GET requests (see the class comment). */
+78:    private GatewayFilterSpec retryGets(GatewayFilterSpec f) {
+
+$ kubectl -n resqnet get deploy (after the resilience tests)
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+api-gateway            2/2     2            2           8d
+auth-service           1/1     1            1           8d
+discovery-service      1/1     1            1           8d
+frontend               1/1     1            1           8d
+incident-service       2/2     2            2           8d
+notification-service   1/1     1            1           8d
+postgres               1/1     1            1           8d
+rabbitmq               1/1     1            1           8d
+responder-service      1/1     1            1           8d
+resilience4j:
+  circuitbreaker:
+    instances:
+      responderService:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 5                      # judge the last 5 calls
+        minimum-number-of-calls: 3                  # need at least 3 calls before judging
+        failure-rate-threshold: 50                  # open when >= 50 % of them failed
+        wait-duration-in-open-state: 10s            # stay open (fail fast) for 10 s
+        permitted-number-of-calls-in-half-open-state: 2   # then let 2 probe calls through
+        automatic-transition-from-open-to-half-open-enabled: true
+        # Only real infrastructure problems count as failures. A business answer such as
+        # 409 NO_RESPONDER_AVAILABLE (a 4xx) is NOT a failure (rule R-RS-2).
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException    # refused / timeout
+          - org.springframework.web.client.HttpServerErrorException   # responder answered 5xx
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers,circuitbreakerevents
+        # metrics: request counters per pod (cluster-internal only; the gateway has no route to /actuator); circuit-breaker state and events
+  endpoint:
+    health:
+      show-components: always   # component NAMES and UP/DOWN only (db, rabbit ...); show-details stays off, so no connection data
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+api-gateway            2/2     2            2           8d
+auth-service           1/1     1            1           8d
+discovery-service      1/1     1            1           8d
+frontend               1/1     1            1           8d
+incident-service       2/2     2            2           8d
+notification-service   1/1     1            1           8d
+postgres               1/1     1            1           8d
+rabbitmq               1/1     1            1           8d
+responder-service      1/1     1            1           8d

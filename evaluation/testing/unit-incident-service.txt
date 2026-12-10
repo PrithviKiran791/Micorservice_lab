@@ -1,0 +1,223 @@
+# mvn -B clean test in incident-service with JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot, 2026-12-10T11:45:16.7839980+05:30, exit code 0
+[INFO] Scanning for projects...
+[INFO] Loaded 24831 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------------< com.resqnet:incident-service >--------------------
+[INFO] Building incident-service 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ incident-service ---
+[INFO] Deleting C:\Users\prith\Desktop\My Projects\Microservice Lab\incident-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ incident-service ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ incident-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug parameters release 25] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ incident-service ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ incident-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ incident-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.resqnet.incident.service.IncidentFlowTest
+06:13:26.892 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+06:13:26.899 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+06:13:26.978 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+06:13:27.308 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+06:13:27.774 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+06:13:27.776 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+06:13:27.810 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.3
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 7628 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+06:13:28.013 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+06:13:33.813 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: f47e33a4b4af88f19303b397e9c79e6a839d178db633779ed19241b4c57153a5
+06:13:39.057 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT11.0433087S
+06:13:39.066 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+06:13:39.067 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+06:13:39.067 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+06:13:39.280 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resqnet.incident.IncidentServiceApplication for test class com.resqnet.incident.service.IncidentFlowTest
+06:13:39.439 [main] INFO tc.postgres:16 -- Creating container for image: postgres:16
+06:13:47.761 [main] INFO tc.postgres:16 -- Container postgres:16 is starting: b629baf0eef954233a5eebc3daf0cdf6e3b4ea288b3d6e4f5d838f88db2401d1
+06:14:12.198 [main] INFO tc.postgres:16 -- Container postgres:16 started in PT32.7593955S
+06:14:12.199 [main] INFO tc.postgres:16 -- Container is started (JDBC URL: jdbc:postgresql://localhost:54499/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-10T06:14:13.025Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentFlowTest    : Starting IncidentFlowTest using Java 25.0.5.1 with PID 30536 (started by Prithvi kiarn in C:\Users\prith\Desktop\My Projects\Microservice Lab\incident-service)
+2026-12-10T06:14:13.027Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentFlowTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T06:14:16.254Z  INFO 30536 --- [incident-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T06:14:16.481Z  INFO 30536 --- [incident-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 211 ms. Found 1 JPA repository interface.
+2026-12-10T06:14:17.151Z  INFO 30536 --- [incident-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=969a1f5d-0648-39af-aa79-a86ea4c99165
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\prith\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-10T06:14:42.340Z  INFO 30536 --- [incident-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T06:14:42.571Z  INFO 30536 --- [incident-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-10T06:14:42.634Z  INFO 30536 --- [incident-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T06:14:42.832Z  INFO 30536 --- [incident-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T06:14:42.886Z  INFO 30536 --- [incident-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T06:14:43.067Z  INFO 30536 --- [incident-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@25bfc558
+2026-12-10T06:14:43.069Z  INFO 30536 --- [incident-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T06:14:43.168Z  INFO 30536 --- [incident-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-10T06:14:44.294Z  INFO 30536 --- [incident-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T06:14:44.355Z  INFO 30536 --- [incident-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T06:14:54.752Z  INFO 30536 --- [incident-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-10T06:14:54.913Z  WARN 30536 --- [incident-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-10T06:14:54.936Z  INFO 30536 --- [incident-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2026-12-10T06:14:55.048Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentFlowTest    : Started IncidentFlowTest in 42.637 seconds (process running for 89.576)
+2026-12-10T06:14:55.763Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=1 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:56.503Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=1 responder-service has no free responder (409)
+2026-12-10T06:14:56.539Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=1 result=PENDING responderId=null
+2026-12-10T06:14:56.586Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=1 published incident.pending eventId=9ee2cb84-9d51-494e-9e45-63e79e70422b
+2026-12-10T06:14:56.602Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=1 responder-service has no free responder (409)
+2026-12-10T06:14:56.606Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=1 result=PENDING responderId=null
+2026-12-10T06:14:57.148Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=1 result=ASSIGNED responderId=1
+2026-12-10T06:14:57.150Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=1 published incident.assigned eventId=47aedb4a-649a-4951-96fe-aa85c8166c30
+2026-12-10T06:14:57.403Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=2 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:57.415Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=2 result=ASSIGNED responderId=1
+2026-12-10T06:14:57.416Z ERROR 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=2 could NOT publish incident.assigned: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: rabbit down
+2026-12-10T06:14:57.441Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=3 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.446Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=3 FALLBACK used (responder-service unavailable): org.springframework.web.client.RestClientException: Error while extracting response for type [com.resqnet.incident.client.AssignedResponder] and content type [application/octet-stream]
+2026-12-10T06:14:59.452Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=3 result=PENDING responderId=null
+2026-12-10T06:14:59.452Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=3 published incident.pending eventId=48a72c03-fd9f-451a-aac1-660e422d5a0a
+2026-12-10T06:14:59.538Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=4 created by userId=2 type=FIRE severity=MEDIUM
+2026-12-10T06:14:59.546Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=4 result=ASSIGNED responderId=1
+2026-12-10T06:14:59.547Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=4 published incident.assigned eventId=91e62583-c600-45fd-9deb-a02630ddb2d5
+2026-12-10T06:14:59.631Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=5 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.635Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=5 responder-service has no free responder (409)
+2026-12-10T06:14:59.640Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=5 result=PENDING responderId=null
+2026-12-10T06:14:59.641Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=5 published incident.pending eventId=58dd2a20-50e5-4580-9acc-9aed6888c679
+2026-12-10T06:14:59.660Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=6 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.669Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=6 result=ASSIGNED responderId=1
+2026-12-10T06:14:59.670Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=6 published incident.assigned eventId=c3a6c29f-62d9-4819-915d-b40ce9a440fe
+2026-12-10T06:14:59.687Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=7 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.695Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=7 result=ASSIGNED responderId=1
+2026-12-10T06:14:59.696Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=7 published incident.assigned eventId=479d80a3-3ed0-4e29-bb6b-61d664d4ec19
+2026-12-10T06:14:59.699Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=8 created by userId=3 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.709Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=8 result=ASSIGNED responderId=1
+2026-12-10T06:14:59.709Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=8 published incident.assigned eventId=bfdde870-1131-40bf-bcdd-ec25c3b66c19
+2026-12-10T06:14:59.750Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=9 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.793Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=9 FALLBACK used (responder-service unavailable): org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: "{}"
+2026-12-10T06:14:59.799Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=9 result=PENDING responderId=null
+2026-12-10T06:14:59.800Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=9 published incident.pending eventId=937017e1-c25d-41b0-9158-a346b63ef4c5
+2026-12-10T06:14:59.818Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=10 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.830Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=10 FALLBACK used (responder-service unavailable): org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://localhost:54038/internal/responders/assign": Connection refused: getsockopt
+2026-12-10T06:14:59.837Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=10 result=PENDING responderId=null
+2026-12-10T06:14:59.838Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=10 published incident.pending eventId=35a2155e-4964-46a0-ae32-58819dc23364
+2026-12-10T06:14:59.866Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=11 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.874Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=11 result=ASSIGNED responderId=1
+2026-12-10T06:14:59.874Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=11 published incident.assigned eventId=896be19a-8026-453b-9d8b-6e9c35ce575d
+2026-12-10T06:14:59.893Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=12 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.901Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=12 result=ASSIGNED responderId=1
+2026-12-10T06:14:59.902Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=12 published incident.assigned eventId=dc8606bf-2b16-4788-9596-7c686f81ae87
+2026-12-10T06:14:59.918Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=12 resolved by userId=1
+2026-12-10T06:14:59.935Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=13 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.938Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=13 responder-service has no free responder (409)
+2026-12-10T06:14:59.944Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=13 result=PENDING responderId=null
+2026-12-10T06:14:59.945Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=13 published incident.pending eventId=2fc8c73e-f7ad-46fd-a72c-e08d7fa01c06
+2026-12-10T06:14:59.949Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=14 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.953Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=14 responder-service has no free responder (409)
+2026-12-10T06:14:59.959Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=14 result=PENDING responderId=null
+2026-12-10T06:14:59.960Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=14 published incident.pending eventId=0cb45a61-f78f-4978-97ce-92bea8d022e0
+2026-12-10T06:14:59.967Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=15 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.972Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=15 responder-service has no free responder (409)
+2026-12-10T06:14:59.979Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=15 result=PENDING responderId=null
+2026-12-10T06:14:59.979Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=15 published incident.pending eventId=b28ad996-e9cc-4201-9018-5096f9cda318
+2026-12-10T06:14:59.984Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=16 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:14:59.988Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=16 responder-service has no free responder (409)
+2026-12-10T06:14:59.994Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=16 result=PENDING responderId=null
+2026-12-10T06:14:59.994Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=16 published incident.pending eventId=01b66b04-198f-4d84-ab31-c690d7181907
+2026-12-10T06:14:59.999Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=17 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.004Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=17 responder-service has no free responder (409)
+2026-12-10T06:15:00.012Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=17 result=PENDING responderId=null
+2026-12-10T06:15:00.012Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=17 published incident.pending eventId=0adc9125-a693-43c3-8bc5-b3ed430ddf07
+2026-12-10T06:15:00.048Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=18 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.056Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=18 result=ASSIGNED responderId=1
+2026-12-10T06:15:00.057Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=18 published incident.assigned eventId=03123b57-3449-4498-b78b-ee795c2c7493
+2026-12-10T06:15:00.073Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=19 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.082Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=19 result=ASSIGNED responderId=1
+2026-12-10T06:15:00.083Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=19 published incident.assigned eventId=aa447b94-3977-4a48-80bc-69c5cbe4d0e6
+2026-12-10T06:15:00.088Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=19 release of responderId=1 failed: org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://localhost:54038/internal/responders/1/release": Connection refused: getsockopt
+2026-12-10T06:15:00.108Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=20 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.115Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=20 result=ASSIGNED responderId=1
+2026-12-10T06:15:00.116Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=20 published incident.assigned eventId=a5f84e96-5dd1-4af3-a4c1-b558e20a0869
+2026-12-10T06:15:00.130Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=21 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.134Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=21 FALLBACK used (responder-service unavailable): org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: "{}"
+2026-12-10T06:15:00.138Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=21 result=PENDING responderId=null
+2026-12-10T06:15:00.138Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=21 published incident.pending eventId=4234b17b-a639-4b9d-8698-27378c024923
+2026-12-10T06:15:00.143Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=22 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.148Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=22 FALLBACK used (responder-service unavailable): org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: "{}"
+2026-12-10T06:15:00.153Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=22 result=PENDING responderId=null
+2026-12-10T06:15:00.153Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=22 published incident.pending eventId=3397ea1f-6de0-4952-aa75-58b9c57e5f43
+2026-12-10T06:15:00.157Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=23 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.163Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=23 FALLBACK used (responder-service unavailable): org.springframework.web.client.HttpServerErrorException$InternalServerError: 500 Internal Server Error: "{}"
+2026-12-10T06:15:00.171Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=23 result=PENDING responderId=null
+2026-12-10T06:15:00.171Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=23 published incident.pending eventId=1233db4d-71bd-47ce-a592-cdbd41924c38
+2026-12-10T06:15:00.175Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=24 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.176Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=24 FALLBACK used (responder-service unavailable): io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker 'responderService' is OPEN and does not permit further calls
+2026-12-10T06:15:00.181Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=24 result=PENDING responderId=null
+2026-12-10T06:15:00.181Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=24 published incident.pending eventId=4c4f6622-5831-4dcc-ab66-a226d6909d8a
+2026-12-10T06:15:00.201Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=25 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.211Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=25 result=ASSIGNED responderId=1
+2026-12-10T06:15:00.212Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=25 published incident.assigned eventId=fc7663c4-1cb0-4725-9f21-87b4e756f70c
+2026-12-10T06:15:00.216Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=26 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.228Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=26 result=ASSIGNED responderId=1
+2026-12-10T06:15:00.228Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=26 published incident.assigned eventId=0d424af2-d564-4b46-b35b-303c95909d21
+2026-12-10T06:15:00.249Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=27 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.257Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=27 result=ASSIGNED responderId=1
+2026-12-10T06:15:00.258Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=27 published incident.assigned eventId=b20f3d64-673d-48c8-9588-a913e0104f4a
+2026-12-10T06:15:00.273Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=28 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.275Z  WARN 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=28 FALLBACK used (responder-service unavailable): org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://localhost:54038/internal/responders/assign": Connection refused: getsockopt
+2026-12-10T06:15:00.280Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=28 result=PENDING responderId=null
+2026-12-10T06:15:00.280Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=28 published incident.pending eventId=8c612c39-ad8b-4a7d-911a-e63feaf79fc3
+2026-12-10T06:15:00.297Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=29 created by userId=2 type=MEDICAL severity=CRITICAL
+2026-12-10T06:15:00.301Z  INFO 30536 --- [incident-service] [           main] c.r.incident.client.ResponderClient      : incidentId=29 responder-service has no free responder (409)
+2026-12-10T06:15:00.307Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=29 result=PENDING responderId=null
+2026-12-10T06:15:00.307Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=29 published incident.pending eventId=cc4cb92d-0710-4346-bba5-9a1b1a8c7bda
+2026-12-10T06:15:00.318Z  INFO 30536 --- [incident-service] [           main] c.r.incident.service.IncidentService     : incidentId=29 result=ASSIGNED responderId=1
+2026-12-10T06:15:00.319Z  INFO 30536 --- [incident-service] [           main] c.r.i.messaging.IncidentEventPublisher   : incidentId=29 published incident.assigned eventId=2d1246ae-49a0-4861-bf29-6a5509c3e854
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 109.1 s -- in com.resqnet.incident.service.IncidentFlowTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:08 min
+[INFO] Finished at: 2026-12-10T11:45:16+05:30
+[INFO] ------------------------------------------------------------------------

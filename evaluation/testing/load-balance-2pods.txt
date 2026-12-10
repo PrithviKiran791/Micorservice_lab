@@ -1,0 +1,35 @@
+﻿===== C1: .\scripts\load-test.ps1 -BaseUrl http://localhost:8080  (2 incident-service pods)  2026-12-10T11:35:59.1763088+05:30 =====
+Preparing 20 demo users...
+Running: 20 users x 25 rounds x 3 endpoints = 1500 requests
+
+=== Result
+Total requests           1500
+Duration                 24.1 s  (62 requests/second)
+Latency                  avg 309 ms   p95 801 ms   max 1,698 ms
+HTTP status counts       200 x1500
+
+Who answered? (X-Served-By = pod name)
+/api/incidents  (2 pod(s) answered)
+    incident-service-b64fc9594-2nvrf           250 requests  (50%)
+    incident-service-b64fc9594-kj2sj           250 requests  (50%)
+/api/responders  (1 pod(s) answered)
+    responder-service-794465b9fc-hmv2n         500 requests  (100%)
+/api/notifications  (1 pod(s) answered)
+    notification-service-bdfc65dfc-hq5pm       500 requests  (100%)
+
+PASS: no errors, load shared by 2 incident-service pods.
+
+exit code: 0
+NAME                                   READY   STATUS    RESTARTS      AGE
+api-gateway-77d7f7c6bb-nxswk           1/1     Running   5 (23m ago)   8d
+api-gateway-77d7f7c6bb-xgq44           1/1     Running   4 (23m ago)   8d
+auth-service-58f95d5c66-9vdn2          1/1     Running   5 (23m ago)   8d
+discovery-service-ccf59c6c-vf2t5       1/1     Running   5 (23m ago)   8d
+frontend-7d64dd4c87-rfkdc              1/1     Running   5 (23m ago)   8d
+incident-service-b64fc9594-2nvrf       1/1     Running   1 (23m ago)   6d
+incident-service-b64fc9594-kj2sj       1/1     Running   3 (23m ago)   8d
+notification-service-bdfc65dfc-hq5pm   1/1     Running   4 (23m ago)   8d
+postgres-69c5dcdd4f-zm6cc              1/1     Running   6 (23m ago)   14d
+rabbitmq-7698d4c8c5-r62mb              1/1     Running   9 (21m ago)   14d
+responder-service-794465b9fc-hmv2n     1/1     Running   1 (23m ago)   6d
+

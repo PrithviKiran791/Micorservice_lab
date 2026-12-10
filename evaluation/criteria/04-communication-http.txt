@@ -1,0 +1,32 @@
+===== 04 Cross-service communication: 2026-12-04T11:17:22 =====
+register evaluser111720: HTTP 201;  login: HTTP 200 (token received: True)
+POST /api/incidents -> HTTP 201 in 977 ms, served by incident-service-b64fc9594-kj2sj
+  response: {"id": 38, "type": "MEDICAL", "severity": "CRITICAL", "status": "PENDING", "description": "Lab evaluation: person collapsed (criteria check)", "locationText": "Main Library, Gate 2", "latitude": null, "longitude": null, "reportedBy": {"userId": 44, "username": "evaluser111720"}, "assignedResponder": null, "createdAt": "2026-12-04T05:47:22.819000887Z", "updatedAt": "2026-12-04T05:47:23.350206392Z", "resolvedAt": null}
+Waiting 3 s for the RabbitMQ event to be consumed...
+GET /api/notifications -> HTTP 200 in 48 ms, served by notification-service-bdfc65dfc-hq5pm
+  notifications for incident 38: [{"id": 52, "userId": 44, "incidentId": 38, "type": "INCIDENT_PENDING", "message": "Incident #38 (MEDICAL, CRITICAL) received. Waiting for a responder.", "read": false, "createdAt": "2026-12-04T05:47:23.560941Z"}]
+
+--- First report came back PENDING. Reason (logs above): all 9 responders BUSY; responder-service answered 409 'no AMBULANCE available'.
+$ GET /api/responders (admin): all 9 status BUSY (ambulances on incidents 34, 24, 28)
+$ POST /api/incidents/24/resolve (admin) - frees Ambulance Bravo
+  {"id":24,"type":"MEDICAL","severity":"MEDIUM","status":"RESOLVED","description":"Minor injury at a junction","locationText":"Whitefield main road","latitude":12.969800,"longitude":77.750000,"reportedBy":{"userId":32,"username":"ui_check_user"},"assignedResponder":{"id":2,"name":"Ambulance Bravo","ty
+$ POST /api/incidents (user evaluser111720) again
+{"id":39,"type":"MEDICAL","severity":"CRITICAL","status":"ASSIGNED","description":"Lab evaluation: second report after freeing an ambulance","locationText":"Main Library, Gate 2","latitude":null,"longitude":null,"reportedBy":{"userId":44,"username":"evaluser111720"},"assignedResponder":{"id":2,"name":"Ambulance Bravo","type":"AMBULANCE"},"createdAt":"2026-12-04T05:47:49.191324853Z","updatedAt":"2026-12-04T05:47:49.218640743Z","resolvedAt":null}
+  HTTP 201 in 0.051665s
+X-Served-By: incident-service-b64fc9594-kj2sj
+$ GET /api/notifications (user) - entries for incident 39
+   {'id': 53, 'userId': 44, 'incidentId': 39, 'type': 'INCIDENT_ASSIGNED', 'message': 'Incident #39 (MEDICAL, CRITICAL) assigned to Ambulance Bravo.', 'read': False, 'createdAt': '2026-12-04T05:47:49.231909Z'}
+
+--- Logs for incident 39
+2026-12-04T05:47:49.197Z  INFO 1 --- [incident-service] [nio-8082-exec-3] c.r.incident.service.IncidentService     : incidentId=39 created by userId=44 type=MEDICAL severity=CRITICAL
+2026-12-04T05:47:49.224Z  INFO 1 --- [incident-service] [nio-8082-exec-3] c.r.incident.service.IncidentService     : incidentId=39 result=ASSIGNED responderId=2
+2026-12-04T05:47:49.224Z  INFO 1 --- [incident-service] [nio-8082-exec-3] c.r.i.messaging.IncidentEventPublisher   : incidentId=39 published incident.assigned eventId=b247a2bb-c614-4b27-a767-cef385bef543
+2026-12-04T05:47:49.207Z  INFO 1 --- [responder-service] [nio-8083-exec-2] c.r.responder.service.ResponderService   : assign incidentId=39 -> responderId=2 (Ambulance Bravo)
+2026-12-04T05:47:49.238Z  INFO 1 --- [notification-service] [ntContainer#0-1] c.r.n.service.NotificationService        : incidentId=39 notification created for userId=44 type=INCIDENT_ASSIGNED
+
+--- RabbitMQ
+$ rabbitmqctl list_queues name messages consumers
+name	messages	consumers
+notification.incidents	0	1
+$ rabbitmqctl list_bindings source_name destination_name routing_key
+resqnet.events	notification.incidents	incident.*

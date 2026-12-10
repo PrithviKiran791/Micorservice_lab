@@ -1,0 +1,132 @@
+# mvn -B clean test in responder-service with JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot, 2026-12-10T11:43:06.6453080+05:30, exit code 0
+[INFO] Scanning for projects...
+[INFO] Loaded 24831 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------------< com.resqnet:responder-service >--------------------
+[INFO] Building responder-service 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ responder-service ---
+[INFO] Deleting C:\Users\prith\Desktop\My Projects\Microservice Lab\responder-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ responder-service ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ responder-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 19 source files with javac [debug parameters release 25] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ responder-service ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ responder-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ responder-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.resqnet.responder.service.ResponderServiceConcurrencyTest
+06:12:45.583 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resqnet.responder.service.ResponderServiceConcurrencyTest]: ResponderServiceConcurrencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:12:45.721 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+06:12:45.731 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+06:12:45.824 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+06:12:46.246 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+06:12:46.880 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+06:12:46.882 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+06:12:46.930 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.3
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 7628 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+06:12:47.243 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+06:12:47.837 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 0541be7bb1b88889b0abf0b0f67720fea7e350dd975840143c42e1e049fb1722
+06:12:48.750 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT1.5071691S
+06:12:48.764 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+06:12:48.765 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+06:12:48.767 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+06:12:48.980 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resqnet.responder.ResponderServiceApplication for test class com.resqnet.responder.service.ResponderServiceConcurrencyTest
+06:12:49.212 [main] INFO tc.postgres:16 -- Creating container for image: postgres:16
+06:12:49.472 [main] INFO tc.postgres:16 -- Container postgres:16 is starting: a7544f9bff7b9e608cf38753602207f61f10b29c329b116abd118c951cfbe6e3
+06:12:55.326 [main] INFO tc.postgres:16 -- Container postgres:16 started in PT6.112996S
+06:12:55.326 [main] INFO tc.postgres:16 -- Container is started (JDBC URL: jdbc:postgresql://localhost:56337/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-10T06:12:56.057Z  INFO 19720 --- [responder-service] [           main] c.r.r.s.ResponderServiceConcurrencyTest  : Starting ResponderServiceConcurrencyTest using Java 25.0.5.1 with PID 19720 (started by Prithvi kiarn in C:\Users\prith\Desktop\My Projects\Microservice Lab\responder-service)
+2026-12-10T06:12:56.070Z  INFO 19720 --- [responder-service] [           main] c.r.r.s.ResponderServiceConcurrencyTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T06:12:57.716Z  INFO 19720 --- [responder-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T06:12:58.015Z  INFO 19720 --- [responder-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 271 ms. Found 1 JPA repository interface.
+2026-12-10T06:12:58.225Z  INFO 19720 --- [responder-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=a4cfff52-da94-3296-8f38-d9c3a3e3ddcf
+2026-12-10T06:12:58.926Z  INFO 19720 --- [responder-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T06:12:59.091Z  INFO 19720 --- [responder-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-10T06:12:59.163Z  INFO 19720 --- [responder-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T06:12:59.612Z  INFO 19720 --- [responder-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T06:12:59.675Z  INFO 19720 --- [responder-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T06:12:59.950Z  INFO 19720 --- [responder-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@66f5770e
+2026-12-10T06:12:59.951Z  INFO 19720 --- [responder-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T06:13:00.080Z  INFO 19720 --- [responder-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-10T06:13:01.566Z  INFO 19720 --- [responder-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T06:13:01.670Z  WARN 19720 --- [responder-service] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
+2026-12-10T06:13:01.670Z  WARN 19720 --- [responder-service] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : constraint "ukiij10jf27gg8lidj11actkksp" of relation "responders" does not exist, skipping
+2026-12-10T06:13:01.673Z  INFO 19720 --- [responder-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T06:13:02.116Z  INFO 19720 --- [responder-service] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T06:13:03.509Z  INFO 19720 --- [responder-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-10T06:13:03.570Z  WARN 19720 --- [responder-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-10T06:13:03.586Z  INFO 19720 --- [responder-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-10T06:13:03.684Z  INFO 19720 --- [responder-service] [           main] c.r.r.s.ResponderServiceConcurrencyTest  : Started ResponderServiceConcurrencyTest in 8.134 seconds (process running for 19.22)
+2026-12-10T06:13:04.366Z  INFO 19720 --- [responder-service] [           main] c.r.responder.config.ResponderSeeder     : Seeded 9 demo responders
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\prith\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-10T06:13:05.055Z  INFO 19720 --- [responder-service] [pool-3-thread-8] c.r.responder.service.ResponderService   : assign incidentId=1007 no AMBULANCE available
+2026-12-10T06:13:05.055Z  INFO 19720 --- [responder-service] [pool-3-thread-9] c.r.responder.service.ResponderService   : assign incidentId=1008 no AMBULANCE available
+2026-12-10T06:13:05.055Z  INFO 19720 --- [responder-service] [pool-3-thread-4] c.r.responder.service.ResponderService   : assign incidentId=1003 no AMBULANCE available
+2026-12-10T06:13:05.055Z  INFO 19720 --- [responder-service] [pool-3-thread-5] c.r.responder.service.ResponderService   : assign incidentId=1004 no AMBULANCE available
+2026-12-10T06:13:05.055Z  INFO 19720 --- [responder-service] [pool-3-thread-3] c.r.responder.service.ResponderService   : assign incidentId=1002 no AMBULANCE available
+2026-12-10T06:13:05.055Z  INFO 19720 --- [responder-service] [ool-3-thread-10] c.r.responder.service.ResponderService   : assign incidentId=1009 no AMBULANCE available
+2026-12-10T06:13:05.055Z  INFO 19720 --- [responder-service] [pool-3-thread-2] c.r.responder.service.ResponderService   : assign incidentId=1001 no AMBULANCE available
+2026-12-10T06:13:05.069Z  INFO 19720 --- [responder-service] [pool-3-thread-7] c.r.responder.service.ResponderService   : assign incidentId=1006 -> responderId=3 (Ambulance Charlie)
+2026-12-10T06:13:05.069Z  INFO 19720 --- [responder-service] [pool-3-thread-6] c.r.responder.service.ResponderService   : assign incidentId=1005 -> responderId=1 (Ambulance Alpha)
+2026-12-10T06:13:05.069Z  INFO 19720 --- [responder-service] [pool-3-thread-1] c.r.responder.service.ResponderService   : assign incidentId=1000 -> responderId=2 (Ambulance Bravo)
+2026-12-10T06:13:05.214Z  INFO 19720 --- [responder-service] [           main] c.r.responder.service.ResponderService   : assign incidentId=3001 -> responderId=7 (Police Unit 1)
+2026-12-10T06:13:05.240Z  INFO 19720 --- [responder-service] [           main] c.r.responder.service.ResponderService   : release incidentId=3001 responderId=7 -> AVAILABLE
+2026-12-10T06:13:05.298Z  INFO 19720 --- [responder-service] [           main] c.r.responder.service.ResponderService   : assign incidentId=4001 -> responderId=7 (Police Unit 1)
+2026-12-10T06:13:05.360Z  INFO 19720 --- [responder-service] [           main] c.r.responder.service.ResponderService   : assign incidentId=2001 -> responderId=4 (Fire Truck One)
+2026-12-10T06:13:05.367Z  INFO 19720 --- [responder-service] [           main] c.r.responder.service.ResponderService   : assign incidentId=2001 already holds responderId=4 (idempotent)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.80 s -- in com.resqnet.responder.service.ResponderServiceConcurrencyTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  30.239 s
+[INFO] Finished at: 2026-12-10T11:43:06+05:30
+[INFO] ------------------------------------------------------------------------

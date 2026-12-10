@@ -1,0 +1,24 @@
+===== after level smoke10: 2026-12-10T11:52:07+05:30
+NAME                                   READY   STATUS    RESTARTS        AGE
+api-gateway-77d7f7c6bb-nxswk           1/1     Running   5 (38m ago)     8d
+api-gateway-77d7f7c6bb-xgq44           1/1     Running   5 (6m36s ago)   8d
+auth-service-58f95d5c66-9vdn2          0/1     Running   6 (11m ago)     8d
+discovery-service-ccf59c6c-vf2t5       1/1     Running   5 (38m ago)     8d
+frontend-7d64dd4c87-rfkdc              1/1     Running   5 (38m ago)     8d
+incident-service-b64fc9594-2nvrf       0/1     Running   2 (11m ago)     6d
+incident-service-b64fc9594-kj2sj       0/1     Running   3 (38m ago)     8d
+notification-service-bdfc65dfc-hq5pm   0/1     Running   4 (38m ago)     8d
+postgres-69c5dcdd4f-zm6cc              0/1     Running   11 (12s ago)    14d
+rabbitmq-7698d4c8c5-r62mb              1/1     Running   9 (36m ago)     14d
+
+OOMKilled / last-state reasons:
+api-gateway-77d7f7c6bb-nxswk	5	Unknown
+api-gateway-77d7f7c6bb-xgq44	5	Error
+auth-service-58f95d5c66-9vdn2	6	Error
+discovery-service-ccf59c6c-vf2t5	5	Unknown
+frontend-7d64dd4c87-rfkdc	5	Unknown
+incident-service-b64fc9594-2nvrf	2	Error
+incident-service-b64fc9594-kj2sj	3	Unknown
+notification-service-bdfc65dfc-hq5pm	4	Unknown
+postgres-69c5dcdd4f-zm6cc	11	Completed
+rabbitmq-7698d4c8c5-r62mb	9	Completed

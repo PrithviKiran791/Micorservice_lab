@@ -1,0 +1,25 @@
+===== B3 Correctness under concurrency: 2026-12-10T11:34:24+05:30 =====
+free ambulances before the burst: 3 ['Ambulance Alpha', 'Ambulance Bravo', 'Ambulance Charlie']
+
+30 simultaneous POST /api/incidents finished in 1.63 s: status codes {201: 30}
+  latency: median 1509 ms, max 1616 ms
+  ASSIGNED: 3 -> [(53, 'Ambulance Charlie'), (48, 'Ambulance Bravo'), (49, 'Ambulance Alpha')]
+  PENDING : 27
+  distinct responders among ASSIGNED: 3
+
+responder_db, ambulances now:
+ id |       name        | status | current_incident_id 
+----+-------------------+--------+---------------------
+  1 | Ambulance Alpha   | BUSY   |                  49
+  2 | Ambulance Bravo   | BUSY   |                  48
+  3 | Ambulance Charlie | BUSY   |                  53
+(3 rows)
+
+
+responder_db, any incident id held by more than one responder (must be 0 rows):
+ current_incident_id | count 
+---------------------+-------
+(0 rows)
+
+
+RESULT: PASS (expected 3 ASSIGNED to 3 different ambulances and 27 PENDING, all 201)

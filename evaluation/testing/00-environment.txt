@@ -1,0 +1,36 @@
+===== Prompt 2 Step 0: 2026-12-04T11:28:53+05:30 =====
+Machine, Minikube and tool versions: see evaluation/criteria/00-environment.txt (same session, same machine).
+$ curl http://localhost:8080/actuator/health
+{"status":"UP","groups":["liveness","readiness"]}  HTTP 200
+$ kubectl -n resqnet get pods
+NAME                                   READY   STATUS    RESTARTS      AGE
+api-gateway-77d7f7c6bb-nxswk           1/1     Running   4 (53m ago)   2d20h
+api-gateway-77d7f7c6bb-xgq44           1/1     Running   3 (53m ago)   2d19h
+auth-service-58f95d5c66-9vdn2          1/1     Running   4 (53m ago)   2d20h
+discovery-service-ccf59c6c-vf2t5       1/1     Running   4 (53m ago)   2d20h
+frontend-7d64dd4c87-rfkdc              1/1     Running   4 (53m ago)   2d20h
+incident-service-b64fc9594-2nvrf       1/1     Running   0             3m6s
+incident-service-b64fc9594-kj2sj       1/1     Running   2 (53m ago)   2d19h
+notification-service-bdfc65dfc-hq5pm   1/1     Running   3 (53m ago)   2d20h
+postgres-69c5dcdd4f-zm6cc              1/1     Running   5 (53m ago)   8d
+rabbitmq-7698d4c8c5-r62mb              1/1     Running   7 (53m ago)   8d
+responder-service-794465b9fc-hmv2n     1/1     Running   0             5m25s
+$ minikube addons list (metrics-server)
+│ [32mmetrics-server[0m              │ [32mminikube[0m │ [32menabled ✅[0m │ [32mKubernetes[0m                             │
+$ newman -v
+6.2.2
+$ k6 version
+/usr/bin/bash: line 8: k6: command not found
+$ winget --version
+v1.29.380
+$ python -c 'import matplotlib'
+matplotlib 3.10.8
+--- Java target in the working tree (uncommitted change) vs committed
+      6         <java.version>25</java.version>
+        <java.version>17</java.version>
+16:$jdk = @($env:JAVA_HOME,
+17:         (Get-ChildItem 'C:\Program Files\Eclipse Adoptium\jdk-25*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName),
+18:         (Get-ChildItem 'C:\Program Files\Java\jdk-25*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)) |
+19:       Where-Object { $_ -and (Test-Path "$_\bin\java.exe") -and ((& "$_\bin\java.exe" -version 2>&1 | Out-String) -match 'version "25') } |
+21:if (-not $jdk) { Write-Host 'JDK 25 not found.' -ForegroundColor Red; exit 2 }
+22:$env:JAVA_HOME = $jdk; $env:Path = "$jdk\bin;$env:Path"

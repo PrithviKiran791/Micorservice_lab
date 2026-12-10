@@ -1,0 +1,54 @@
+===== k6 level smoke10: 2026-12-10T11:51:13+05:30  flags: -e VUS=10 -e HOLD=1m  BASE_URL=http://192.168.49.2:30080 =====
+
+
+  █ THRESHOLDS 
+
+    business_ok
+    ✓ 'rate>0.95' rate=0.00%
+
+    http_req_duration
+    ✗ 'p(95)<2000' p(95)=14.36s
+
+      {name:list_incidents}
+      ✓ 'p(95)<2000' p(95)=0s
+
+      {name:list_notifications}
+      ✓ 'p(95)<2000' p(95)=0s
+
+      {name:list_responders}
+      ✓ 'p(95)<2000' p(95)=0s
+
+      {name:report_incident}
+      ✓ 'p(95)<3000' p(95)=0s
+
+    http_req_failed
+    ✗ 'rate<0.05' rate=94.11%
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    business_ok.....................: 0.00%  0 out of 0
+
+    HTTP
+    http_req_duration...............: avg=9.09s    min=110.76ms med=8.61s    p(90)=14.36s   p(95)=14.36s   p(99)=14.36s   max=14.36s  
+      { expected_response:true }....: avg=110.76ms min=110.76ms med=110.76ms p(90)=110.76ms p(95)=110.76ms p(99)=110.76ms max=110.76ms
+      { name:list_incidents }.......: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+      { name:list_notifications }...: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+      { name:list_responders }......: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+      { name:report_incident }......: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+    http_req_failed.................: 94.11% 16 out of 17
+    http_reqs.......................: 17     0.531311/s
+
+    EXECUTION
+    vus.............................: 0      min=0        max=0 
+    vus_max.........................: 10     min=10       max=10
+
+    NETWORK
+    data_received...................: 6.0 kB 187 B/s
+    data_sent.......................: 3.9 kB 121 B/s
+
+
+
+time="2026-12-10T06:21:55Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_failed' were crossed; at least one has abortOnFail enabled, stopping test prematurely"
+k6 exit code: 99  (0 = all thresholds passed, 99 = a threshold failed, 108 = aborted by abortOnFail)

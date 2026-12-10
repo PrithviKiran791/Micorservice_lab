@@ -1,0 +1,88 @@
+===== 01 Deployed: 2026-12-04T11:16:20+05:30 =====
+$ kubectl -n resqnet get pods
+NAME                                   READY   STATUS    RESTARTS      AGE
+api-gateway-77d7f7c6bb-nxswk           1/1     Running   4 (40m ago)   2d20h
+api-gateway-77d7f7c6bb-xgq44           1/1     Running   3 (40m ago)   2d19h
+auth-service-58f95d5c66-9vdn2          1/1     Running   4 (40m ago)   2d20h
+discovery-service-ccf59c6c-vf2t5       1/1     Running   4 (40m ago)   2d20h
+frontend-7d64dd4c87-rfkdc              1/1     Running   4 (40m ago)   2d20h
+incident-service-b64fc9594-5rfr4       1/1     Running   4 (40m ago)   2d20h
+incident-service-b64fc9594-kj2sj       1/1     Running   2 (40m ago)   2d19h
+notification-service-bdfc65dfc-hq5pm   1/1     Running   3 (40m ago)   2d20h
+postgres-69c5dcdd4f-zm6cc              1/1     Running   5 (40m ago)   8d
+rabbitmq-7698d4c8c5-r62mb              1/1     Running   7 (40m ago)   8d
+responder-service-794465b9fc-ppdbq     1/1     Running   1 (40m ago)   34h
+
+$ curl -s https://resqnet-lite.pages.dev/  (script tags)
+<script type="module" crossorigin src="/assets/index-LZPq4a59.js">
+
+--- searching /assets/index-LZPq4a59.js (and lazy chunks it references) for backend address ---
+/usr/bin/bash: line 8: /tmp_main.js: Permission denied
+
+Backend address baked into the Pages bundle (VITE_API_BASE_URL at build time):
+  https://collection-nature-meal-interference.trycloudflare.com/api
+$ curl -s -m 15 -w ' HTTP %{http_code}' https://collection-nature-meal-interference.trycloudflare.com/actuator/health
+[Cloudflare HTML error page removed: title "Cloudflare Tunnel error", "Error 1033": Cloudflare is unable to resolve the tunnel] HTTP 530
+$ nslookup collection-nature-meal-interference.trycloudflare.com
+Addresses:  2606:4700:83b2:4005:75fd:59f:6810:e684
+	  104.16.230.132
+	  104.16.231.132
+
+Local cloudflared processes:
+  none running
+
+===== Public link: .\scripts\start-public-url.ps1 -Minutes 3 -Check  (2026-12-04T11:27:15+05:30) =====
+Starting the Cloudflare quick tunnel...
+PUBLIC URL:  https://stated-one-topic-draw.trycloudflare.com
+   health:   https://stated-one-topic-draw.trycloudflare.com/actuator/health
+   API:      https://stated-one-topic-draw.trycloudflare.com/api/...   (log in with POST https://stated-one-topic-draw.trycloudflare.com/api/auth/login)
+This is a tunnel to YOUR laptop. Anyone with the link can use it, including the demo admin login. Stop it after the demo.
+Running scripts\smoke-test.ps1 against the public URL...
+=== 1. Health and gateway security
+PASS  GET /actuator/health (public)                                          -> 200
+PASS  GET /api/incidents without token is rejected                           -> 401
+PASS  GET /api/incidents with a garbage token is rejected                    -> 401
+PASS  POST /internal/... is not routed by the gateway                        -> 404
+PASS  token signed with a DIFFERENT secret is rejected                       -> 401
+PASS  EXPIRED token (correct secret) is rejected                             -> 401
+PASS  token with the wrong issuer is rejected                                -> 401
+PASS  token with an unknown role is rejected                                 -> 401
+PASS  control: a correctly signed, unexpired token is accepted               -> 200
+=== 2. Register and login
+PASS  register a new user                                                    -> 201 role=USER
+PASS  register the same username again                                       -> 409 USERNAME_TAKEN
+PASS  registering with role ADMIN still gives USER                           -> role=USER
+PASS  login with a wrong password                                            -> 401
+PASS  login                                                                  -> 200
+PASS  admin login (seeded account)                                           -> 200
+PASS  GET /api/auth/me                                                       -> 200
+=== 3. Report an incident (synchronous call incident -> responder)
+PASS  POST /api/incidents returns 201 with a status                          -> 201 PENDING
+PASS  owner can read the incident                                            -> 200
+PASS  USER list contains only own incidents                                  -> count=1
+=== 4. Asynchronous event -> notification
+PASS  a notification arrives through RabbitMQ                                -> 1 notification(s)
+PASS  notification type is INCIDENT_PENDING and mentions the incident        -> Incident #41 (MEDICAL, CRITICAL) received. Waiting for a responder.
+PASS  owner marks the notification as read                                   -> 200
+=== 5. Roles: USER versus ADMIN
+PASS  USER on admin endpoint /dispatch                                       -> 403
+PASS  USER with a forged X-User-Role: ADMIN header is still refused          -> 403
+PASS  USER on admin endpoint /resolve                                        -> 403
+PASS  another user cannot read this user's incident                          -> 403
+PASS  another user sees none of these notifications                          -> count=0
+PASS  ADMIN list includes the incident                                       -> 200
+=== 6. Admin dispatch and resolve
+FAIL  ADMIN dispatches the PENDING incident                                  -> 200 PENDING
+FAIL  ADMIN resolves the incident (responder is freed)                       -> 409 409
+PASS  resolving twice gives 409                                              -> 409
+PASS  unknown incident id gives 404                                          -> 404
+=== 7. Responders and validation
+PASS  GET /api/responders (any logged-in user)                               -> count=9
+PASS  responders can be filtered                                             -> count=0
+PASS  invalid incident gives 400 with field details                          -> 400 details=2
+PASS  invalid registration gives 400                                         -> 400
+smoke-test: 34 passed, 2 failed
+Tunnel closed.
+[exited with code 1]
+
+Note: the 2 FAILs in section 6 come from data, not code: incident 41 is MEDICAL and all 3 ambulances were busy (incidents 34, 28, 39), so dispatch correctly stayed PENDING and resolve of a PENDING incident is correctly 409.

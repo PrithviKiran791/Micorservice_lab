@@ -1,0 +1,36 @@
+===== 07 Security (authentication at the gateway): 2026-12-04T11:17:26 =====
+Test                                                                           Expected             Got                                Result
+GET /api/incidents, no token                                                   401                  401                                PASS
+GET /api/incidents, "Bearer garbage"                                           401                  401                                PASS
+GET /api/incidents, token signed with a different secret                       401                  401                                PASS
+GET /api/incidents, ADMIN token signed with a different secret                 401                  401                                PASS
+GET /api/incidents, expired token (real secret, exp in the past)               401                  401                                PASS
+POST /api/auth/login, wrong password                                           401                  401                                PASS
+GET /api/incidents, valid USER token (control)                                 200                  200                                PASS
+POST /api/incidents/38/dispatch, USER token                                    403                  403                                PASS
+POST /api/incidents/38/dispatch, USER token + forged X-User-Role: ADMIN        403                  403                                PASS
+POST /internal/responders/assign through the gateway                           404                  404                                PASS
+GET /actuator/health, no token (public)                                        200                  200                                PASS
+OPTIONS preflight, Origin https://resqnet-lite.pages.dev                       ACAO = that origin   HTTP 200, ACAO=https://resqnet-lite.pages.dev PASS
+OPTIONS preflight, Origin https://evil.example                                 not allowed          HTTP 403, ACAO=None                PASS
+
+13 of 13 passed
+
+--- Where authentication happens (code)
+47:public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
+78:    public int getOrder() {
+79:        return Ordered.HIGHEST_PRECEDENCE;
+92:            headers.remove(HEADER_ID);
+93:            headers.remove(HEADER_NAME);
+94:            headers.remove(HEADER_ROLE);
+118:            return unauthorized(exchange, "no bearer token");
+136:            return unauthorized(
+152:            return unauthorized(exchange, "required claims missing");
+199:    private Mono<Void> unauthorized(
+--- Which modules use jjwt (Jwts / io.jsonwebtoken) in main code:
+  api-gateway: 3 file(s)
+  auth-service: 1 file(s)
+  incident-service: 0 file(s)
+  responder-service: 0 file(s)
+  notification-service: 0 file(s)
+  discovery-service: 0 file(s)

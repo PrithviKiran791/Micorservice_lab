@@ -1,0 +1,37 @@
+===== 06 Gateway (HTTP part): 2026-12-04T11:17:26 =====
+GET /internal/responders (with a valid token) -> HTTP 404
+POST /internal/responders/assign (with a valid token) -> HTTP 404
+
+===== 06 Service discovery and gateway: 2026-12-04T11:18:20+05:30 =====
+$ curl -H "Accept: application/json" http://localhost:8761/eureka/apps
+  API-GATEWAY            instances=2  api-gateway-77d7f7c6bb-nxswk:api-gateway:8080 (UP), api-gateway-77d7f7c6bb-xgq44:api-gateway:8080 (UP)
+  AUTH-SERVICE           instances=1  auth-service-58f95d5c66-9vdn2:auth-service:8081 (UP)
+  INCIDENT-SERVICE       instances=2  incident-service-b64fc9594-5rfr4:incident-service:8082 (UP), incident-service-b64fc9594-kj2sj:incident-service:8082 (UP)
+  NOTIFICATION-SERVICE   instances=1  notification-service-bdfc65dfc-hq5pm:notification-service:8084 (UP)
+  RESPONDER-SERVICE      instances=1  responder-service-794465b9fc-ppdbq:responder-service:8083 (UP)
+
+$ kubectl -n resqnet get svc
+NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)              AGE
+api-gateway            NodePort    10.100.214.206   <none>        8080:30080/TCP       8d
+auth-service           ClusterIP   10.105.166.104   <none>        8081/TCP             8d
+discovery-service      ClusterIP   10.102.26.251    <none>        8761/TCP             8d
+frontend               ClusterIP   10.107.231.55    <none>        80/TCP               8d
+incident-service       ClusterIP   10.99.94.151     <none>        8082/TCP             8d
+notification-service   ClusterIP   10.105.194.148   <none>        8084/TCP             8d
+postgres               ClusterIP   10.97.65.10      <none>        5432/TCP             8d
+rabbitmq               ClusterIP   10.103.27.77     <none>        5672/TCP,15672/TCP   8d
+responder-service      ClusterIP   10.107.197.126   <none>        8083/TCP             8d
+
+/internal through the gateway: see 06-discovery-gateway-http.txt (GET and POST -> 404)
+
+Gateway routes (api-gateway/src/main/java/com/resqnet/gateway/config/GatewayRoutes.java):
+22: * "lb://incident-service" means: ask the Eureka registry which copies of "incident-service" are running
+58:                        .and().not(n -> n.path("/api/**", "/internal/**", "/actuator/**"))
+61:                .route("auth", r -> r.path("/api/auth/**")
+62:                        .filters(this::standardFilters).uri("lb://auth-service"))
+63:                .route("incidents", r -> r.path("/api/incidents/**")
+64:                        .filters(this::standardFilters).uri("lb://incident-service"))
+65:                .route("responders", r -> r.path("/api/responders/**")
+66:                        .filters(this::standardFilters).uri("lb://responder-service"))
+67:                .route("notifications", r -> r.path("/api/notifications/**")
+68:                        .filters(this::standardFilters).uri("lb://notification-service"))

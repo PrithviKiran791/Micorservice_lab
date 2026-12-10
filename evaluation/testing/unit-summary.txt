@@ -1,0 +1,12 @@
+﻿
+Service              Classes                                                                             Tests Failures Errors Skipped Sec Exit
+-------              -------                                                                             ----- -------- ------ ------- --- ----
+discovery-service    DiscoveryServiceApplicationTests                                                        3        0      0       0  45    0
+auth-service         AuthServiceTest                                                                         5        0      0       0  14    0
+api-gateway          GatewayFrontendRouteTest, GatewayRetryTest, OpsApiTest, JwtAuthenticationFilterTest    30        0      0       0  33    0
+responder-service    ResponderServiceConcurrencyTest                                                         4        0      0       0  32    0
+incident-service     IncidentFlowTest                                                                       21        0      0       0 130    0
+notification-service NotificationServiceTest                                                                 9        0      0       0 173    0
+
+
+

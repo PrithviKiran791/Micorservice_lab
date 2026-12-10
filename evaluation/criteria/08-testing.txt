@@ -1,0 +1,25 @@
+===== 08 Testing (what exists): 2026-12-04T11:27:30+05:30 =====
+Counted with: grep -rE '^\s*@Test\b' <service>/src/test   (exact @Test annotations only)
+api-gateway: 30 @Test methods
+    api-gateway/src/test/java/com/resqnet/gateway/config/GatewayFrontendRouteTest.java (7)
+    api-gateway/src/test/java/com/resqnet/gateway/config/GatewayRetryTest.java (2)
+    api-gateway/src/test/java/com/resqnet/gateway/ops/OpsApiTest.java (9)
+    api-gateway/src/test/java/com/resqnet/gateway/security/JwtAuthenticationFilterTest.java (12)
+auth-service: 5 @Test methods
+    auth-service/src/test/java/com/resqnet/auth/service/AuthServiceTest.java (5)
+incident-service: 21 @Test methods
+    incident-service/src/test/java/com/resqnet/incident/service/IncidentFlowTest.java (21)
+responder-service: 4 @Test methods
+    responder-service/src/test/java/com/resqnet/responder/service/ResponderServiceConcurrencyTest.java (4)
+notification-service: 9 @Test methods
+    notification-service/src/test/java/com/resqnet/notification/service/NotificationServiceTest.java (9)
+discovery-service: 0 @Test methods
+frontend: 10 test files (75 tests passed in the last local vitest run)
+
+docs/TEST_REPORT.md exists and lists per-service counts:
+16:| auth-service | 5 | PASS | duplicate username -> 409 `USERNAME_TAKEN`; registration al
+17:| api-gateway | 30 | PASS | operations API (9): 401 without or with a bad/expired token
+18:| responder-service (real PostgreSQL via Testcontainers) | 4 | PASS | 10 simultaneous a
+19:| incident-service (real PostgreSQL + real circuit breaker + fake responder server) | 2
+20:| notification-service (real PostgreSQL) | 9 | PASS | template texts; duplicate `eventI
+21:| discovery-service | 0 | - | no application logic of its own (Eureka); verified throug

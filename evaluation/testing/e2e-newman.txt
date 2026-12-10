@@ -1,0 +1,148 @@
+===== newman run (folders 0-5; folder 6 needs responder-service scaled to 0 by hand) 2026-12-10T11:33:31+05:30 =====
+Note: an earlier attempt passed --env-var username=..., which shadowed the collection's own random username and made 'Me / is the registered user' fail (42/43). This run does not override it.
+$ newman run postman/ResQNet-Lite.postman_collection.json --env-var baseUrl=http://localhost:8080 --folder '0 - Health' ... --folder '5 - Responders' --color off
+newman
+
+ResQNet Lite
+
+Folder 0 - Health
+Sub-folder Gateway health
+  GET http://localhost:8080/actuator/health [200 OK, 237B, 48ms]
+  Pass  status is 200
+  Pass  status is UP
+
+Folder 1 - Security
+Sub-folder Incidents without token (expect 401)
+  GET http://localhost:8080/api/incidents [401 Unauthorized, 326B, 7ms]
+  Pass  status is 401
+  Pass  code is UNAUTHORIZED
+
+Sub-folder Incidents with garbage token (expect 401)
+  GET http://localhost:8080/api/incidents [401 Unauthorized, 326B, 7ms]
+  Pass  status is 401
+
+Sub-folder Internal endpoint is not routed (expect 404)
+  POST http://localhost:8080/internal/responders/assign [404 Not Found, 324B, 8ms]
+  Pass  status is 404
+
+Folder 2 - Auth
+Sub-folder Register user
+  POST http://localhost:8080/api/auth/register [201 Created, 346B, 118ms]
+  Pass  status is 201
+  Pass  role is USER
+
+Sub-folder Register the same user again (expect 409)
+  POST http://localhost:8080/api/auth/register [409 Conflict, 413B, 20ms]
+  Pass  status is 409
+  Pass  code is USERNAME_TAKEN
+
+Sub-folder Login user (stores userToken)
+  POST http://localhost:8080/api/auth/login [200 OK, 587B, 119ms]
+  Pass  status is 200
+  Pass  token received
+
+Sub-folder Login wrong password (expect 401)
+  POST http://localhost:8080/api/auth/login [401 Unauthorized, 426B, 102ms]
+  Pass  status is 401
+  Pass  code is INVALID_CREDENTIALS
+
+Sub-folder Login admin (stores adminToken)
+  POST http://localhost:8080/api/auth/login [200 OK, 576B, 106ms]
+  Pass  status is 200
+  Pass  role is ADMIN
+
+Sub-folder Me
+  GET http://localhost:8080/api/auth/me [200 OK, 296B, 13ms]
+  Pass  status is 200
+  Pass  is the registered user
+
+Folder 3 - Incidents
+Sub-folder Report MEDICAL / CRITICAL (expect ASSIGNED)
+  POST http://localhost:8080/api/incidents [201 Created, 674B, 49ms]
+  Pass  created
+  Pass  has status
+  Pass  ambulance named when ASSIGNED
+
+Sub-folder Report FIRE / MEDIUM
+  POST http://localhost:8080/api/incidents [201 Created, 608B, 44ms]
+  Pass  created
+  Pass  has status
+
+Sub-folder Report with invalid body (expect 400)
+  POST http://localhost:8080/api/incidents [400 Bad Request, 524B, 11ms]
+  Pass  status is 400
+  Pass  field details present
+
+Sub-folder List my incidents
+  GET http://localhost:8080/api/incidents [200 OK, 1.01kB, 15ms]
+  Pass  status is 200
+  Pass  contains my incident
+
+Sub-folder Admin: list all incidents
+  GET http://localhost:8080/api/incidents [200 OK, 20.07kB, 129ms]
+  Pass  status is 200
+  Pass  is an array
+
+Sub-folder Get my incident by id
+  GET http://localhost:8080/api/incidents/46 [200 OK, 663B, 14ms]
+  Pass  status is 200
+
+Sub-folder USER tries dispatch (expect 403)
+  POST http://localhost:8080/api/incidents/46/dispatch [403 Forbidden, 426B, 13ms]
+  Pass  status is 403
+  Pass  code is FORBIDDEN
+
+Sub-folder Admin: dispatch (409 if the incident is not PENDING)
+  POST http://localhost:8080/api/incidents/46/dispatch [409 Conflict, 439B, 11ms]
+  Pass  200 when it was PENDING, otherwise 409 INVALID_STATE
+
+Sub-folder Admin: resolve (409 if the incident is not ASSIGNED)
+  POST http://localhost:8080/api/incidents/46/resolve [200 OK, 694B, 36ms]
+  Pass  200 RESOLVED, or 409 when it was still PENDING
+
+Folder 4 - Notifications
+Sub-folder List my notifications
+  GET http://localhost:8080/api/notifications [200 OK, 645B, 14ms]
+  Pass  status is 200
+  Pass  at least one notification (event arrived)
+
+Sub-folder Mark the newest notification as read
+  PATCH http://localhost:8080/api/notifications/62/read [200 OK, 448B, 18ms]
+  Pass  status is 200
+  Pass  read is true
+
+Folder 5 - Responders
+Sub-folder List all responders
+  GET http://localhost:8080/api/responders [200 OK, 1.23kB, 12ms]
+  Pass  status is 200
+  Pass  9 seeded responders
+
+Sub-folder List AVAILABLE ambulances
+  GET http://localhost:8080/api/responders?status=AVAILABLE&type=AMBULANCE [200 OK, 598B, 12ms]
+  Pass  status is 200
+  Pass  all AMBULANCE and AVAILABLE
+
+Sub-folder Bad status filter (expect 400)
+  GET http://localhost:8080/api/responders?status=BANANA [400 Bad Request, 424B, 17ms]
+  Pass  status is 400
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                24 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                24 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                43 |                0 |
+------------------------------------------------------------------
+| total run duration: 2.9s                                       |
+------------------------------------------------------------------
+| total data received: 26.51kB (approx)                          |
+------------------------------------------------------------------
+| average response time: 39ms [min: 7ms, max: 129ms, s.d.: 40ms] |
+------------------------------------------------------------------
+exit code: 0

@@ -1,0 +1,31 @@
+===== B4 Duplicate events (idempotent consumer) 2026-12-10T11:34:37+05:30 =====
+--- unique event_id in the entity:
+18: * "eventId" is UNIQUE: it is the idempotency key. RabbitMQ delivers at-least-once, so the same event
+19: * can arrive twice; the unique column guarantees it can only ever create one notification.
+30:    @Column(name = "event_id", nullable = false, unique = true)
+31:    private UUID eventId;
+56:    public Notification(UUID eventId, Long userId, Long incidentId, NotificationType type, String message) {
+57:        this.eventId = eventId;
+74:    public UUID getEventId() { return eventId; }
+--- service:
+13:import org.springframework.dao.DataIntegrityViolationException;
+33:     * Turns one incident event into one notification, AT MOST ONCE per eventId (hard idea: idempotent consumer).
+35:     * (for example after a crash before the acknowledgement). Two layers stop the duplicate:
+36:     *  1. a quick existsByEventId() check, and
+44:        if (repository.existsByEventId(notification.getEventId())) {
+45:            log.info("incidentId={} duplicate eventId={} ignored", event.incidentId(), event.eventId());
+52:        } catch (DataIntegrityViolationException e) {
+53:            log.info("incidentId={} duplicate eventId={} ignored (unique constraint)", event.incidentId(), event.eventId());
+80:            UUID eventId = UUID.fromString(e.eventId());
+86:            return new Notification(eventId, e.userId(), e.incidentId(), type, message);
+--- repository:
+12:    boolean existsByEventId(UUID eventId);
+--- tests that prove it:
+87-    void duplicateEventIdDoesNotCreateASecondNotification() {
+97-    void sameEventProcessedByManyThreadsAtOnceStillCreatesOnlyOne() throws Exception {
+117-    void differentEventsForTheSameIncidentBothCreateNotifications() {
+--- live database:
+ event_id    | uuid                        |           | not null | 
+Indexes:
+    "ukac78n2m06mq3l84owt8kudisn" UNIQUE CONSTRAINT, btree (event_id)
+92|92

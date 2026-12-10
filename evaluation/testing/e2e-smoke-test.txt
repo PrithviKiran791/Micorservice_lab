@@ -1,0 +1,119 @@
+﻿===== .\scripts\smoke-test.ps1 -BaseUrl http://localhost:8080  (2026-12-10T11:31:58.4597405+05:30) =====
+
+=== 1. Health and gateway security
+PASS  GET /actuator/health (public)                                          -> 200
+PASS  GET /api/incidents without token is rejected                           -> 401
+PASS  GET /api/incidents with a garbage token is rejected                    -> 401
+PASS  POST /internal/... is not routed by the gateway                        -> 404
+PASS  token signed with a DIFFERENT secret is rejected                       -> 401
+PASS  EXPIRED token (correct secret) is rejected                             -> 401
+PASS  token with the wrong issuer is rejected                                -> 401
+PASS  token with an unknown role is rejected                                 -> 401
+PASS  control: a correctly signed, unexpired token is accepted               -> 200
+
+=== 2. Register and login
+PASS  register a new user                                                    -> 201 role=USER
+PASS  register the same username again                                       -> 409 USERNAME_TAKEN
+PASS  registering with role ADMIN still gives USER                           -> role=USER
+PASS  login with a wrong password                                            -> 401
+PASS  login                                                                  -> 200
+PASS  admin login (seeded account)                                           -> 200
+PASS  GET /api/auth/me                                                       -> 200
+
+=== 3. Report an incident (synchronous call incident -> responder)
+PASS  POST /api/incidents returns 201 with a status                          -> 201 PENDING
+PASS  owner can read the incident                                            -> 200
+PASS  USER list contains only own incidents                                  -> count=1
+
+=== 4. Asynchronous event -> notification
+PASS  a notification arrives through RabbitMQ                                -> 1 notification(s)
+PASS  notification type is INCIDENT_PENDING and mentions the incident        -> Incident #42 (MEDICAL, CRITICAL) received. Waiting for a responder.
+PASS  owner marks the notification as read                                   -> 200
+
+=== 5. Roles: USER versus ADMIN
+PASS  USER on admin endpoint /dispatch                                       -> 403
+PASS  USER with a forged X-User-Role: ADMIN header is still refused          -> 403
+PASS  USER on admin endpoint /resolve                                        -> 403
+PASS  another user cannot read this user's incident                          -> 403
+PASS  another user sees none of these notifications                          -> count=0
+PASS  ADMIN list includes the incident                                       -> 200
+
+=== 6. Admin dispatch and resolve
+FAIL  ADMIN dispatches the PENDING incident                                  -> 200 PENDING
+FAIL  ADMIN resolves the incident (responder is freed)                       -> 409 409
+PASS  resolving twice gives 409                                              -> 409
+PASS  unknown incident id gives 404                                          -> 404
+
+=== 7. Responders and validation
+PASS  GET /api/responders (any logged-in user)                               -> count=9
+PASS  responders can be filtered                                             -> count=0
+PASS  invalid incident gives 400 with field details                          -> 400 details=2
+PASS  invalid registration gives 400                                         -> 400
+
+smoke-test: 34 passed, 2 failed
+
+exit code: 1
+
+===== Freeing the 3 ambulances before the re-run (2026-12-10T11:32:19+05:30) =====
+before: [('Ambulance Alpha', 'BUSY'), ('Ambulance Bravo', 'BUSY'), ('Ambulance Charlie', 'BUSY')]
+POST /api/incidents/34/resolve -> HTTP 200
+POST /api/incidents/28/resolve -> HTTP 200
+POST /api/incidents/39/resolve -> HTTP 200
+after:  [('Ambulance Alpha', 'AVAILABLE'), ('Ambulance Bravo', 'AVAILABLE'), ('Ambulance Charlie', 'AVAILABLE')]
+
+===== Re-run: .\scripts\smoke-test.ps1 -BaseUrl http://localhost:8080  (2026-12-10T11:32:30.8040839+05:30) =====
+
+=== 1. Health and gateway security
+PASS  GET /actuator/health (public)                                          -> 200
+PASS  GET /api/incidents without token is rejected                           -> 401
+PASS  GET /api/incidents with a garbage token is rejected                    -> 401
+PASS  POST /internal/... is not routed by the gateway                        -> 404
+PASS  token signed with a DIFFERENT secret is rejected                       -> 401
+PASS  EXPIRED token (correct secret) is rejected                             -> 401
+PASS  token with the wrong issuer is rejected                                -> 401
+PASS  token with an unknown role is rejected                                 -> 401
+PASS  control: a correctly signed, unexpired token is accepted               -> 200
+
+=== 2. Register and login
+PASS  register a new user                                                    -> 201 role=USER
+PASS  register the same username again                                       -> 409 USERNAME_TAKEN
+PASS  registering with role ADMIN still gives USER                           -> role=USER
+PASS  login with a wrong password                                            -> 401
+PASS  login                                                                  -> 200
+PASS  admin login (seeded account)                                           -> 200
+PASS  GET /api/auth/me                                                       -> 200
+
+=== 3. Report an incident (synchronous call incident -> responder)
+PASS  POST /api/incidents returns 201 with a status                          -> 201 ASSIGNED
+PASS  an ambulance is assigned                                               -> Ambulance Alpha
+PASS  owner can read the incident                                            -> 200
+PASS  USER list contains only own incidents                                  -> count=1
+
+=== 4. Asynchronous event -> notification
+PASS  a notification arrives through RabbitMQ                                -> 1 notification(s)
+PASS  notification type is INCIDENT_ASSIGNED and mentions the incident       -> Incident #43 (MEDICAL, CRITICAL) assigned to Ambulance Alpha.
+PASS  owner marks the notification as read                                   -> 200
+
+=== 5. Roles: USER versus ADMIN
+PASS  USER on admin endpoint /dispatch                                       -> 403
+PASS  USER with a forged X-User-Role: ADMIN header is still refused          -> 403
+PASS  USER on admin endpoint /resolve                                        -> 403
+PASS  another user cannot read this user's incident                          -> 403
+PASS  another user sees none of these notifications                          -> count=0
+PASS  ADMIN list includes the incident                                       -> 200
+
+=== 6. Admin dispatch and resolve
+PASS  dispatching an incident that is not PENDING gives 409                  -> 409 INVALID_STATE
+PASS  ADMIN resolves the incident (responder is freed)                       -> 200 RESOLVED
+PASS  resolving twice gives 409                                              -> 409
+PASS  unknown incident id gives 404                                          -> 404
+
+=== 7. Responders and validation
+PASS  GET /api/responders (any logged-in user)                               -> count=9
+PASS  responders can be filtered                                             -> count=3
+PASS  invalid incident gives 400 with field details                          -> 400 details=2
+PASS  invalid registration gives 400                                         -> 400
+
+smoke-test: 37 passed, 0 failed
+
+exit code: 0

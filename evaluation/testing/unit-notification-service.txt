@@ -1,0 +1,156 @@
+# mvn -B clean test in notification-service with JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot, 2026-12-10T11:48:09.3802014+05:30, exit code 0
+[INFO] Scanning for projects...
+[INFO] Loaded 24831 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------< com.resqnet:notification-service >------------------
+[INFO] Building notification-service 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ notification-service ---
+[INFO] Deleting C:\Users\prith\Desktop\My Projects\Microservice Lab\notification-service\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ notification-service ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ notification-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 15 source files with javac [debug parameters release 25] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ notification-service ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ notification-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ notification-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.resqnet.notification.service.NotificationServiceTest
+06:15:55.659 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.resqnet.notification.service.NotificationServiceTest]: NotificationServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:15:55.754 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+06:15:55.765 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+06:15:55.849 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+06:15:56.147 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+06:15:56.587 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+06:15:56.589 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+06:15:56.616 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.3
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 7628 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+06:15:56.921 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+06:16:13.899 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 2f60e1315a0635a349fb5aaac7f53884566e4dc267afd9122cf3a505fdd2afdc
+06:16:18.149 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT21.2266577S
+06:16:18.160 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+06:16:18.160 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+06:16:18.161 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+06:16:18.392 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.resqnet.notification.NotificationServiceApplication for test class com.resqnet.notification.service.NotificationServiceTest
+06:16:18.583 [main] INFO tc.postgres:16 -- Creating container for image: postgres:16
+06:16:26.195 [main] INFO tc.postgres:16 -- Container postgres:16 is starting: 227a17c2e19a2d1e1be7c31605176e28a544867cc103fbd0fa9590e661413021
+06:17:30.190 [main] INFO tc.postgres:16 -- Container postgres:16 started in PT1M11.6066932S
+06:17:30.190 [main] INFO tc.postgres:16 -- Container is started (JDBC URL: jdbc:postgresql://localhost:57937/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-10T06:17:30.840Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationServiceTest    : Starting NotificationServiceTest using Java 25.0.5.1 with PID 6924 (started by Prithvi kiarn in C:\Users\prith\Desktop\My Projects\Microservice Lab\notification-service)
+2026-12-10T06:17:30.842Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationServiceTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T06:17:32.544Z  INFO 6924 --- [notification-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T06:17:32.733Z  INFO 6924 --- [notification-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 175 ms. Found 1 JPA repository interface.
+2026-12-10T06:17:33.038Z  INFO 6924 --- [notification-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3afddcd5-cf97-3115-9a8d-a2a2173faa85
+2026-12-10T06:17:33.602Z  INFO 6924 --- [notification-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T06:17:33.703Z  INFO 6924 --- [notification-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-10T06:17:33.755Z  INFO 6924 --- [notification-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T06:17:34.128Z  INFO 6924 --- [notification-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T06:17:34.175Z  INFO 6924 --- [notification-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T06:17:34.411Z  INFO 6924 --- [notification-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@173b24c4
+2026-12-10T06:17:34.413Z  INFO 6924 --- [notification-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T06:17:34.493Z  INFO 6924 --- [notification-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-10T06:17:35.714Z  INFO 6924 --- [notification-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T06:17:36.692Z  WARN 6924 --- [notification-service] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
+2026-12-10T06:17:36.693Z  WARN 6924 --- [notification-service] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : constraint "ukac78n2m06mq3l84owt8kudisn" of relation "notifications" does not exist, skipping
+2026-12-10T06:17:36.721Z  INFO 6924 --- [notification-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T06:17:45.401Z  INFO 6924 --- [notification-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-10T06:17:45.472Z  WARN 6924 --- [notification-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-10T06:17:45.489Z  INFO 6924 --- [notification-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-10T06:17:45.667Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationServiceTest    : Started NotificationServiceTest in 15.274 seconds (process running for 111.216)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\prith\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-10T06:17:46.863Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=11 notification created for userId=2 type=INCIDENT_ASSIGNED
+2026-12-10T06:17:46.973Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=11 notification created for userId=2 type=INCIDENT_ASSIGNED
+2026-12-10T06:17:46.978Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=11 duplicate eventId=59f773bf-03b6-4fd9-9bb8-f96423d974ed ignored
+2026-12-10T06:17:47.269Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=12 notification created for userId=2 type=INCIDENT_PENDING
+2026-12-10T06:17:47.298Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=11 notification created for userId=2 type=INCIDENT_ASSIGNED
+2026-12-10T06:17:47.331Z  INFO 6924 --- [notification-service] [pool-4-thread-6] c.r.n.service.NotificationService        : incidentId=11 notification created for userId=2 type=INCIDENT_ASSIGNED
+2026-12-10T06:17:47.337Z  WARN 6924 --- [notification-service] [pool-4-thread-3] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T06:17:47.337Z  WARN 6924 --- [notification-service] [pool-4-thread-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T06:17:47.337Z  WARN 6924 --- [notification-service] [pool-4-thread-7] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T06:17:47.337Z  WARN 6924 --- [notification-service] [pool-4-thread-5] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T06:17:47.337Z  WARN 6924 --- [notification-service] [pool-4-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T06:17:47.337Z  WARN 6924 --- [notification-service] [pool-4-thread-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T06:17:47.337Z  WARN 6924 --- [notification-service] [pool-4-thread-4] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-10T06:17:47.337Z ERROR 6924 --- [notification-service] [pool-4-thread-3] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "ukac78n2m06mq3l84owt8kudisn"
+  Detail: Key (event_id)=(9f9c8b19-add1-474d-a01d-8029779b77df) already exists.
+2026-12-10T06:17:47.337Z ERROR 6924 --- [notification-service] [pool-4-thread-1] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "ukac78n2m06mq3l84owt8kudisn"
+  Detail: Key (event_id)=(9f9c8b19-add1-474d-a01d-8029779b77df) already exists.
+2026-12-10T06:17:47.338Z ERROR 6924 --- [notification-service] [pool-4-thread-4] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "ukac78n2m06mq3l84owt8kudisn"
+  Detail: Key (event_id)=(9f9c8b19-add1-474d-a01d-8029779b77df) already exists.
+2026-12-10T06:17:47.337Z ERROR 6924 --- [notification-service] [pool-4-thread-7] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "ukac78n2m06mq3l84owt8kudisn"
+  Detail: Key (event_id)=(9f9c8b19-add1-474d-a01d-8029779b77df) already exists.
+2026-12-10T06:17:47.338Z ERROR 6924 --- [notification-service] [pool-4-thread-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "ukac78n2m06mq3l84owt8kudisn"
+  Detail: Key (event_id)=(9f9c8b19-add1-474d-a01d-8029779b77df) already exists.
+2026-12-10T06:17:47.338Z ERROR 6924 --- [notification-service] [pool-4-thread-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "ukac78n2m06mq3l84owt8kudisn"
+  Detail: Key (event_id)=(9f9c8b19-add1-474d-a01d-8029779b77df) already exists.
+2026-12-10T06:17:47.338Z ERROR 6924 --- [notification-service] [pool-4-thread-5] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "ukac78n2m06mq3l84owt8kudisn"
+  Detail: Key (event_id)=(9f9c8b19-add1-474d-a01d-8029779b77df) already exists.
+2026-12-10T06:17:47.352Z  INFO 6924 --- [notification-service] [pool-4-thread-3] c.r.n.service.NotificationService        : incidentId=11 duplicate eventId=9f9c8b19-add1-474d-a01d-8029779b77df ignored (unique constraint)
+2026-12-10T06:17:47.352Z  INFO 6924 --- [notification-service] [pool-4-thread-2] c.r.n.service.NotificationService        : incidentId=11 duplicate eventId=9f9c8b19-add1-474d-a01d-8029779b77df ignored (unique constraint)
+2026-12-10T06:17:47.352Z  INFO 6924 --- [notification-service] [pool-4-thread-1] c.r.n.service.NotificationService        : incidentId=11 duplicate eventId=9f9c8b19-add1-474d-a01d-8029779b77df ignored (unique constraint)
+2026-12-10T06:17:47.352Z  INFO 6924 --- [notification-service] [pool-4-thread-4] c.r.n.service.NotificationService        : incidentId=11 duplicate eventId=9f9c8b19-add1-474d-a01d-8029779b77df ignored (unique constraint)
+2026-12-10T06:17:47.352Z  INFO 6924 --- [notification-service] [pool-4-thread-5] c.r.n.service.NotificationService        : incidentId=11 duplicate eventId=9f9c8b19-add1-474d-a01d-8029779b77df ignored (unique constraint)
+2026-12-10T06:17:47.352Z  INFO 6924 --- [notification-service] [pool-4-thread-7] c.r.n.service.NotificationService        : incidentId=11 duplicate eventId=9f9c8b19-add1-474d-a01d-8029779b77df ignored (unique constraint)
+2026-12-10T06:17:47.352Z  INFO 6924 --- [notification-service] [pool-4-thread-8] c.r.n.service.NotificationService        : incidentId=11 duplicate eventId=9f9c8b19-add1-474d-a01d-8029779b77df ignored (unique constraint)
+2026-12-10T06:17:47.477Z ERROR 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : Rejecting malformed event a6498941-1b9b-4b41-9ac9-4f83e8b16f01: java.lang.IllegalArgumentException: userId/incidentId missing
+2026-12-10T06:17:47.478Z ERROR 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : Rejecting malformed event 9815d551-d7d0-4b67-8cef-07c854450b9a: java.lang.IllegalArgumentException: No enum constant com.resqnet.notification.model.NotificationType.SOMETHING_ELSE
+2026-12-10T06:17:47.478Z ERROR 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : Rejecting malformed event not-a-uuid: java.lang.IllegalArgumentException: Invalid UUID string: not-a-uuid
+2026-12-10T06:17:47.503Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=11 notification created for userId=2 type=INCIDENT_ASSIGNED
+2026-12-10T06:17:47.511Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=11 notification created for userId=2 type=INCIDENT_ASSIGNED
+2026-12-10T06:17:47.541Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=11 notification created for userId=2 type=INCIDENT_ASSIGNED
+2026-12-10T06:17:47.550Z  INFO 6924 --- [notification-service] [           main] c.r.n.service.NotificationService        : incidentId=12 notification created for userId=3 type=INCIDENT_ASSIGNED
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 113.0 s -- in com.resqnet.notification.service.NotificationServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:49 min
+[INFO] Finished at: 2026-12-10T11:48:08+05:30
+[INFO] ------------------------------------------------------------------------

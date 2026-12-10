@@ -1,0 +1,6 @@
+===== 02 Handles traffic (quick proof): 2026-12-04T11:17:21  BASE_URL=http://localhost:8080 =====
+40 authenticated GET /api/incidents, counting the X-Served-By response header:
+  status codes: {200: 40}
+  incident-service-b64fc9594-kj2sj: 20 (50%)
+  incident-service-b64fc9594-5rfr4: 20 (50%)
+  avg 24 ms, max 88 ms

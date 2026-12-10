@@ -1,0 +1,131 @@
+﻿
+===== date =====
+2026-12-04T11:10:30.3235843+05:30
+
+
+===== OS =====
+
+
+Caption     : Microsoft Windows 11 Home Single Language
+Version     : 10.0.26300
+TotalRAM_GB : 15.4
+FreeRAM_GB  : 6
+
+
+
+
+
+===== CPU =====
+
+
+Name                      : AMD Ryzen 7 5800H with Radeon Graphics         
+NumberOfCores             : 8
+NumberOfLogicalProcessors : 16
+
+
+
+
+
+===== java -version =====
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+
+
+===== mvn -v =====
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: C:\Program Files\Apache\Maven\apache-maven-3.10.2
+Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+Default locale: en_IN, platform encoding: Cp1252, time zone: Asia/Calcutta
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+
+
+===== docker version =====
+Client 29.9.3 / Server 29.9.3
+
+
+===== kubectl version --client =====
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+
+
+===== minikube version =====
+minikube version: v1.39.0
+commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10
+
+
+===== node -v =====
+v22.22.2
+
+
+===== k6 version =====
+'k6' is not recognized as an internal or external command,
+operable program or batch file.
+
+
+===== minikube status =====
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+
+===== minikube config (cpus/memory) =====
+┌──────────┬────────┬────────────┬──────────────┬─────────┬────────┬───────┬────────────────┬────────────────────┐
+│ PROFILE  │ DRIVER │  RUNTIME   │      IP      │ VERSION │ STATUS │ NODES │ ACTIVE PROFILE │ ACTIVE KUBECONTEXT │
+├──────────┼────────┼────────────┼──────────────┼─────────┼────────┼───────┼────────────────┼────────────────────┤
+│ [32mminikube[0m │ [32mdocker[0m │ [32mcontainerd[0m │ [32m192.168.49.2[0m │ [32mv1.37.0[0m │ [32mOK[0m     │ [32m1[0m     │ [32m*[0m              │ [32m*[0m                  │
+└──────────┴────────┴────────────┴──────────────┴─────────┴────────┴───────┴────────────────┴────────────────────┘
+
+
+===== kubectl -n resqnet get deploy,pods,svc -o wide =====
+NAME                                   READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS             IMAGES                             SELECTOR
+deployment.apps/api-gateway            2/2     2            2           8d    api-gateway            resqnet/api-gateway:1.0            app=api-gateway
+deployment.apps/auth-service           1/1     1            1           8d    auth-service           resqnet/auth-service:1.0           app=auth-service
+deployment.apps/discovery-service      1/1     1            1           8d    discovery-service      resqnet/discovery-service:1.0      app=discovery-service
+deployment.apps/frontend               1/1     1            1           8d    frontend               resqnet/frontend:1.0               app=frontend
+deployment.apps/incident-service       2/2     2            2           8d    incident-service       resqnet/incident-service:1.0       app=incident-service
+deployment.apps/notification-service   1/1     1            1           8d    notification-service   resqnet/notification-service:1.0   app=notification-service
+deployment.apps/postgres               1/1     1            1           8d    postgres               postgres:16                        app=postgres
+deployment.apps/rabbitmq               1/1     1            1           8d    rabbitmq               rabbitmq:3-management              app=rabbitmq
+deployment.apps/responder-service      1/1     1            1           8d    responder-service      resqnet/responder-service:1.0      app=responder-service
+
+NAME                                       READY   STATUS    RESTARTS      AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/api-gateway-77d7f7c6bb-nxswk           1/1     Running   4 (35m ago)   2d20h   10.244.0.9    minikube   <none>           <none>
+pod/api-gateway-77d7f7c6bb-xgq44           1/1     Running   3 (35m ago)   2d19h   10.244.0.7    minikube   <none>           <none>
+pod/auth-service-58f95d5c66-9vdn2          1/1     Running   4 (35m ago)   2d20h   10.244.0.11   minikube   <none>           <none>
+pod/discovery-service-ccf59c6c-vf2t5       1/1     Running   4 (35m ago)   2d20h   10.244.0.5    minikube   <none>           <none>
+pod/frontend-7d64dd4c87-rfkdc              1/1     Running   4 (35m ago)   2d20h   10.244.0.10   minikube   <none>           <none>
+pod/incident-service-b64fc9594-5rfr4       1/1     Running   4 (35m ago)   2d20h   10.244.0.8    minikube   <none>           <none>
+pod/incident-service-b64fc9594-kj2sj       1/1     Running   2 (35m ago)   2d19h   10.244.0.12   minikube   <none>           <none>
+pod/notification-service-bdfc65dfc-hq5pm   1/1     Running   3 (35m ago)   2d20h   10.244.0.14   minikube   <none>           <none>
+pod/postgres-69c5dcdd4f-zm6cc              1/1     Running   5 (35m ago)   8d      10.244.0.3    minikube   <none>           <none>
+pod/rabbitmq-7698d4c8c5-r62mb              1/1     Running   7 (35m ago)   8d      10.244.0.4    minikube   <none>           <none>
+pod/responder-service-794465b9fc-ppdbq     1/1     Running   1 (35m ago)   34h     10.244.0.13   minikube   <none>           <none>
+
+NAME                           TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)              AGE   SELECTOR
+service/api-gateway            NodePort    10.100.214.206   <none>        8080:30080/TCP       8d    app=api-gateway
+service/auth-service           ClusterIP   10.105.166.104   <none>        8081/TCP             8d    app=auth-service
+service/discovery-service      ClusterIP   10.102.26.251    <none>        8761/TCP             8d    app=discovery-service
+service/frontend               ClusterIP   10.107.231.55    <none>        80/TCP               8d    app=frontend
+service/incident-service       ClusterIP   10.99.94.151     <none>        8082/TCP             8d    app=incident-service
+service/notification-service   ClusterIP   10.105.194.148   <none>        8084/TCP             8d    app=notification-service
+service/postgres               ClusterIP   10.97.65.10      <none>        5432/TCP             8d    app=postgres
+service/rabbitmq               ClusterIP   10.103.27.77     <none>        5672/TCP,15672/TCP   8d    app=rabbitmq
+service/responder-service      ClusterIP   10.107.197.126   <none>        8083/TCP             8d    app=responder-service
+
+
+===== BASE_URL selection =====
+(a) http://192.168.49.2:30080/actuator/health:
+000
+already listening on localhost:8080? :
+
+Minikube resources (docker inspect):
+NanoCpus=2000000000 Memory=3221225472
+kubeconfig current-context: minikube
+(c) kubectl port-forward svc/api-gateway 8080:8080 -> curl http://localhost:8080/actuator/health :
+{"status":"UP","groups":["liveness","readiness"]}
+HTTP 200

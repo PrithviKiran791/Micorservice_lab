@@ -1,0 +1,54 @@
+===== 03 Database per service: 2026-12-04T11:18:08+05:30 =====
+$ kubectl -n resqnet exec deploy/postgres -- psql -U postgres -c "\l"
+                                                                       List of databases
+      Name       |       Owner       | Encoding | Locale Provider |  Collate   |   Ctype    | ICU Locale | ICU Rules |            Access privileges            
+-----------------+-------------------+----------+-----------------+------------+------------+------------+-----------+-----------------------------------------
+ auth_db         | auth_user         | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =T/auth_user                           +
+ incident_db     | incident_user     | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =T/incident_user                       +
+ notification_db | notification_user | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =T/notification_user                   +
+ postgres        | postgres          | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | 
+ responder_db    | responder_user    | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =T/responder_user                      +
+ template0       | postgres          | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =c/postgres                            +
+ template1       | postgres          | UTF8     | libc            | en_US.utf8 | en_US.utf8 |            |           | =c/postgres                            +
+(7 rows)
+
+$ psql -U postgres -c "\du"  (roles)
+                                 List of roles
+     Role name     |                         Attributes                         
+-------------------+------------------------------------------------------------
+ auth_user         | 
+ incident_user     | 
+ notification_user | 
+ postgres          | Superuser, Create role, Create DB, Replication, Bypass RLS
+ responder_user    | 
+
+
+--- Isolation: incident_user connects to auth_db (password read from the Kubernetes secret, not printed)
+$ PGPASSWORD=*** psql -h 127.0.0.1 -U incident_user -d auth_db -c "select 1"
+psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  permission denied for database "auth_db"
+DETAIL:  User does not have CONNECT privilege.
+command terminated with exit code 2
+$ (control) same user to its own incident_db
+incident_user|incident_db
+
+--- Each service's datasource config
+[auth-service application.yml]
+11:    username: ${SPRING_DATASOURCE_USERNAME}
+[incident-service application.yml]
+11:    username: ${SPRING_DATASOURCE_USERNAME}
+[responder-service application.yml]
+11:    username: ${SPRING_DATASOURCE_USERNAME}
+[notification-service application.yml]
+11:    username: ${SPRING_DATASOURCE_USERNAME}
+[k8s/20-auth.yaml]
+35:              value: "jdbc:postgresql://postgres:5432/auth_db"
+37:              value: "auth_user"
+[k8s/21-incident.yaml]
+37:              value: "jdbc:postgresql://postgres:5432/incident_db"
+39:              value: "incident_user"
+[k8s/22-responder.yaml]
+35:              value: "jdbc:postgresql://postgres:5432/responder_db"
+37:              value: "responder_user"
+[k8s/23-notification.yaml]
+39:              value: "jdbc:postgresql://postgres:5432/notification_db"
+41:              value: "notification_user"
