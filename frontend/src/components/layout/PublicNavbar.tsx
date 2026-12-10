@@ -13,7 +13,6 @@ interface PublicNavbarProps {
 const LANDING_LINKS = [
   { href: '#features', label: 'Features' },
   { href: '#how', label: 'How it works' },
-  { href: '#platform', label: 'Platform' },
 ]
 
 /** Floating glassmorphic navigation bar shared by the landing and authentication pages. */

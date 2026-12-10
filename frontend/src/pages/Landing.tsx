@@ -23,7 +23,6 @@ const STEPS = [
   { title: 'Resolve', text: 'A dispatcher follows the incident and resolves it, which frees the responder again.' },
 ]
 
-const TECH = ['Spring Boot', 'Spring Cloud Gateway', 'Netflix Eureka', 'PostgreSQL', 'RabbitMQ', 'Resilience4j', 'Docker', 'Kubernetes']
 
 export default function Landing() {
   const { isAuthenticated, user } = useAuth()
@@ -168,25 +167,6 @@ export default function Landing() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section id="platform" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <div className="glass-panel rounded-3xl p-7 sm:p-10">
-            <span className="glass-pill inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky">
-              Architecture
-            </span>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">The platform underneath</h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300/90">
-              Six Spring Boot services behind one API gateway, each with its own database, running as pods on Kubernetes.
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-2.5">
-              {TECH.map((t) => (
-                <li key={t} className="glass-pill rounded-full px-4 py-1.5 text-sm font-medium text-white">
-                  {t}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       </main>
